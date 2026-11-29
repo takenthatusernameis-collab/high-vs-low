@@ -7,9 +7,9 @@
   "emergency_exits": [],
   "emergency_risk_status": "UNAVAILABLE_STALE_OR_MISSING_POSITION_MARK",
   "entry_retry": {
-    "attempt_count": 2,
+    "attempt_count": 3,
     "daily_bar_timestamp_ms": 1795824000000,
-    "error": "ExecutionImpactExceeded: Modeled shortfall 16.24959376015599610009749800 bps exceeds limit 10 bps",
+    "error": "ExecutionImpactExceeded: Modeled shortfall 11.18621137209826707217141300 bps exceeds limit 10 bps",
     "status": "RETRY_EXECUTION_BLOCKED"
   },
   "excluded_or_unranked_sample": [],
@@ -37,20 +37,20 @@
   "portfolio": null,
   "portfolio_snapshot": null,
   "position_ticker_errors": [
-    "TAKEDASTOCK_USDT: ticker failed freshness gate (timestamp_ms=1795969875260, age_ms=-6650, mark_price=46.16)",
-    "MITSUBISHISTOCK_USDT: ticker failed freshness gate (timestamp_ms=1795969875260, age_ms=-6650, mark_price=17.19)"
+    "TAKEDASTOCK_USDT: ticker failed freshness gate (timestamp_ms=1795992830984, age_ms=-9428, mark_price=46.16)",
+    "MITSUBISHISTOCK_USDT: ticker failed freshness gate (timestamp_ms=1795992830984, age_ms=-9428, mark_price=17.19)"
   ],
   "private_endpoints_used": false,
   "provider": "mexc",
   "research_long_top": [],
   "research_refresh_performed": false,
   "research_short_top": [],
-  "run_utc": "2026-11-29T16:31:08.610000+00:00",
+  "run_utc": "2026-11-29T22:53:41.556000+00:00",
   "state_event": {
-    "batch_hash": "9f0a0f2aff9d2bb09fd51a571dacefa5f1549946d5de1d007f87e3c1c796b626",
-    "commit_sha": "81f4be65dffec6ed9757998327b0aa514a1ad623",
+    "batch_hash": "20764e2e5039a2147fb1431674d8db5eafd6ab8f677a863f7b1a99549bb6d045",
+    "commit_sha": "bbd63d7e6b09d3acc0191f48b1d13f1788bdfb0a",
     "created": true,
-    "path": "events/2026/11/snapshot-1795969868610.json"
+    "path": "events/2026/11/snapshot-1795992821556.json"
   },
   "state_write_mode": "UNPROTECTED_SINGLE_WRITER_APPEND_ONLY",
   "ticker_coverage": 0,
