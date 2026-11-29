@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-11-29 00:31:49 UTC
-- Latest workflow run: [46204412924](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/46204412924) · run #21, attempt 1 · failure · schedule
+- Last report build: 2026-11-29 06:28:30 UTC
+- Latest workflow run: [46233573317](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/46233573317) · run #22, attempt 1 · failure · schedule
 - Latest processed daily candle: 2026-11-26 00:00:00 UTC
-- Latest account event: 2026-11-28 18:30:16 UTC
+- Latest account event: 2026-11-29 06:28:02 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,15 +19,15 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **90.54881514 USDT** |
-| Total return | -9.451% |
+| **NAV** | **90.69021514 USDT** |
+| Total return | -9.310% |
 | Cash | 92.14201514 USDT |
-| Unrealized P&L | -1.59320000 USDT |
+| Unrealized P&L | -1.45180000 USDT |
 | Fees paid | 0.19648486 USDT |
 | Confirmed funding | +0.00000000 USDT |
-| Gross exposure | 2.025× NAV |
-| Net exposure | 0.017× NAV |
-| Current drawdown from risk-window peak | -0.016% |
+| Gross exposure | 2.020× NAV |
+| Net exposure | 0.015× NAV |
+| Current drawdown from risk-window peak | +0.000% |
 | Lifetime / cross-session maximum drawdown | -11.976% |
 | Worst risk-session maximum drawdown | -4.701% |
 | Sharpe ratio | Unavailable — At least 30 daily returns are required |
@@ -45,13 +45,14 @@
 | 2026-11-27 00:00:00 UTC | 92.29388978 | 92.29388978 | +0.000% | 1 |
 | 2026-11-27 01:04:07 UTC | 92.04761514 | 90.56311514 | -1.613% | 4 |
 | 2026-11-28 00:00:00 UTC | 90.56311514 | 90.54881514 | -0.016% | 1 |
+| 2026-11-29 00:00:00 UTC | 90.54881514 | 90.69021514 | +0.000% | 1 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| TAKEDASTOCK_USDT | long | 1.97 | 46.75065989847715736040609137 | 46.16 | 90.935200 |
-| MITSUBISHISTOCK_USDT | short | 5.37 | 17.14 | 17.22 | 92.471400 |
+| TAKEDASTOCK_USDT | long | 1.97 | 46.75065989847715736040609137 | 46.15 | 90.915500 |
+| MITSUBISHISTOCK_USDT | short | 5.37 | 17.14 | 17.19 | 92.310300 |
 
 ## Primary path — equal exposure
 
