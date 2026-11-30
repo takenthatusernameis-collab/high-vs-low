@@ -1,5 +1,5 @@
 {
-  "last_run_utc": "2026-11-30T04:41:54.187000+00:00",
+  "last_run_utc": "2026-11-30T07:08:05.294000+00:00",
   "portfolio_state": {
     "account_id": "mexc-usdt-forward-high-low-100usdt-v1",
     "cash": "87.81928656000000000000000002",
@@ -466,13 +466,32 @@
         "short_notional_usdt": "86.63600",
         "timestamp_ms": 1796013735444,
         "utc_date": "2026-11-30"
+      },
+      {
+        "daily_drawdown_pct": "-0.0387248646675776249160670400",
+        "daily_peak_nav": "87.79888656000000000000000002",
+        "daily_return_pct": "-3.225627566859469245272759640",
+        "daily_starting_nav": "90.69021514000000000000000002",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "daily_portfolio_full_refresh",
+        "drawdown_window_starting_nav": "87.79888656000000000000000002",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "1.975623814900764112603896015",
+        "long_notional_usdt": "86.7544",
+        "nav": "87.76488656000000000000000002",
+        "roi_pct": "-12.23511343999999999999999998",
+        "short_notional_usdt": "86.63600",
+        "timestamp_ms": 1796022485294,
+        "utc_date": "2026-11-30"
       }
     ],
     "fees_paid": "0.285513440",
     "initial_capital": "100",
     "last_decision_attempt_daily_bar_ms": 1795910400000,
     "last_processed_daily_bar_ms": 1795910400000,
-    "last_snapshot_ms": 1796013735444,
+    "last_snapshot_ms": 1796022485294,
     "partial_realized_net_pnls": [],
     "pending_entry_signal": null,
     "positions": [
@@ -485,7 +504,7 @@
         "initial_margin_usdt": "43.4044",
         "instrument_id": 1919,
         "last_funding_timestamp_ms": 1796013735444,
-        "last_mark_price": "127.63",
+        "last_mark_price": "127.58",
         "leverage": "2",
         "lowest_since_entry": "127.66",
         "quantity": "0.68",
@@ -517,13 +536,13 @@
     "schema_version": 1,
     "status": "INITIALIZED_PAPER_ONLY",
     "strategy_id": "high-low-ath-atl-cross-sectional-v1-100usdt",
-    "unresolved_funding_count": 2
+    "unresolved_funding_count": 0
   },
   "schema_version": 1,
   "state_event": {
-    "batch_hash": "9ada369dc79df5d1221769a6d64ad2e8e965b358cf3584d78d60826de295ecd8",
-    "commit_sha": "ccbe01b1a99493f20468288ab3ace3c19e6862b3",
+    "batch_hash": "a3db0d1a5c81be68e185a0f0dc054ac2c6dba030ad24a15bda678af7e25313a4",
+    "commit_sha": "5a18d0c8cf6da6873ef04e22c885c22005e5c16a",
     "created": true,
-    "path": "events/2026/11/daily-1795910400000.json"
+    "path": "events/2026/11/snapshot-1796022485294.json"
   }
 }
