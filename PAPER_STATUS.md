@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-11-29 22:54:08 UTC
-- Latest workflow run: [46320273045](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/46320273045) · run #25, attempt 1 · failure · schedule
-- Latest processed daily candle: 2026-11-26 00:00:00 UTC
-- Latest account event: 2026-11-29 22:53:41 UTC
+- Last report build: 2026-11-30 04:42:32 UTC
+- Latest workflow run: [46351760926](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/46351760926) · run #26, attempt 1 · success · schedule
+- Latest processed daily candle: 2026-11-29 00:00:00 UTC
+- Latest account event: 2026-11-30 04:41:54 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,20 +19,20 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **90.69021514 USDT** |
-| Total return | -9.310% |
-| Cash | 92.14201514 USDT |
-| Unrealized P&L | -1.45180000 USDT |
-| Fees paid | 0.19648486 USDT |
+| **NAV** | **87.79888656 USDT** |
+| Total return | -12.201% |
+| Cash | 87.81928656 USDT |
+| Unrealized P&L | -0.02040000 USDT |
+| Fees paid | 0.28551344 USDT |
 | Confirmed funding | +0.00000000 USDT |
-| Gross exposure | 2.020× NAV |
-| Net exposure | 0.015× NAV |
+| Gross exposure | 1.975× NAV |
+| Net exposure | 0.002× NAV |
 | Current drawdown from risk-window peak | +0.000% |
-| Lifetime / cross-session maximum drawdown | -11.976% |
+| Lifetime / cross-session maximum drawdown | -14.650% |
 | Worst risk-session maximum drawdown | -4.701% |
-| Sharpe ratio | Unavailable — At least 30 daily returns are required |
-| Sortino ratio | Unavailable — Requires at least 20 daily returns and 5 negative daily returns |
-| Annualized daily volatility | Unavailable — At least 30 daily returns are required |
+| Sharpe ratio | Unavailable — sample gate not met |
+| Sortino ratio | Unavailable — sample gate not met |
+| Annualized daily volatility | Unavailable — sample gate not met |
 
 ### Maximum drawdown by risk session
 
@@ -46,13 +46,15 @@
 | 2026-11-27 01:04:07 UTC | 92.04761514 | 90.56311514 | -1.613% | 4 |
 | 2026-11-28 00:00:00 UTC | 90.56311514 | 90.54881514 | -0.016% | 1 |
 | 2026-11-29 00:00:00 UTC | 90.54881514 | 90.69021514 | +0.000% | 1 |
+| 2026-11-30 00:00:00 UTC | 87.98171514 | 87.98171514 | +0.000% | 1 |
+| 2026-11-30 04:42:15 UTC | 87.79888656 | 87.79888656 | +0.000% | 1 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| TAKEDASTOCK_USDT | long | 1.97 | 46.75065989847715736040609137 | 46.15 | 90.915500 |
-| MITSUBISHISTOCK_USDT | short | 5.37 | 17.14 | 17.19 | 92.310300 |
+| DISSTOCK_USDT | long | 0.68 | 127.66 | 127.63 | 86.788400 |
+| TRY_USDT | short | 4400 | 0.01969 | 0.01969 | 86.636000 |
 
 ## Primary path — equal exposure
 
@@ -66,9 +68,9 @@ This chart is a **visual-only counterfactual**, not an executed account. It reus
 
 At each rebalance, the quieter leg receives the larger share using inverse 30-completed-day realized volatility. The leverage overlay is the ratio of equal-exposure pair volatility to the inverse-volatility pair’s base estimated volatility. It increases modeled gross exposure only when the alternative has lower estimated volatility. Estimates use only data available at that rebalance.
 
-- Latest long / short allocation: **59.0% / 41.0%** of alternative gross notional.
-- Latest volatility-matching leverage multiplier: **1.047×**.
-- Estimated base volatility reduction before leverage: **+4.48%**.
+- Latest long / short allocation: **15.4% / 84.6%** of alternative gross notional.
+- Latest volatility-matching leverage multiplier: **2.380×**.
+- Estimated base volatility reduction before leverage: **+57.99%**.
 - Volatility observations used: **30**; status: `RISK_MATCHED_INVERSE_VOLATILITY`.
 
 ![Inverse-volatility alternative equity curve](alternative_path_equity_curve.svg)

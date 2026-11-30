@@ -5,9 +5,9 @@
 - Account: `mexc-usdt-forward-high-low-100usdt-v1`
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
-- Generated: 2026-11-29 22:54:08 UTC
-- Latest workflow: [46320273045](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/46320273045)
-- Recorded primary events: **10**
+- Generated: 2026-11-30 04:42:32 UTC
+- Latest workflow: [46351760926](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/46351760926)
+- Recorded primary events: **14**
 
 | Timestamp (UTC) | Symbol | Side | Action | Quantity | Price | Fee (USDT) | Realized net P&L (USDT) | Funding (USDT) | Event ID |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -21,5 +21,9 @@
 | 2026-11-27 01:03:47 UTC | MITSUBISHISTOCK_USDT | short | CLOSED | 5.93 | 16.36 | 0.01940296 | — | — | `daily_portfolio_decision-daily-1795651200000` |
 | 2026-11-27 01:04:07 UTC | TAKEDASTOCK_USDT | long | OPENED | 1.97 | 46.75065989847715736040609137 | 0.01841976 | — | — | `daily_portfolio_decision-daily-1795651200000` |
 | 2026-11-27 01:04:07 UTC | MITSUBISHISTOCK_USDT | short | OPENED | 5.37 | 17.14 | 0.01840836 | — | — | `daily_portfolio_decision-daily-1795651200000` |
+| 2026-11-30 04:41:54 UTC | TAKEDASTOCK_USDT | long | CLOSED | 1.97 | 46.75065989847715736040609137 | 0.01841976 | — | — | `daily_portfolio_decision-daily-1795910400000` |
+| 2026-11-30 04:41:54 UTC | MITSUBISHISTOCK_USDT | short | CLOSED | 5.37 | 17.14 | 0.01840836 | — | — | `daily_portfolio_decision-daily-1795910400000` |
+| 2026-11-30 04:42:15 UTC | DISSTOCK_USDT | long | OPENED | 0.68 | 127.66 | 0.01736176 | — | — | `daily_portfolio_decision-daily-1795910400000` |
+| 2026-11-30 04:42:15 UTC | TRY_USDT | short | OPENED | 4400 | 0.01969 | 0.034654400 | — | — | `daily_portfolio_decision-daily-1795910400000` |
 
 This journal covers only the primary paper account. The inverse-volatility alternative path has no separate trade journal, positions or event stream.
