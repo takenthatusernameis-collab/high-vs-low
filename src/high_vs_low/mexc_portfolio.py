@@ -154,7 +154,6 @@ def portfolio_nav(
             entry_price=_decimal(position["entry_price"], "entry price"),
         )
         raw_unrealized = model.unrealized_pnl(mark)
-        entry_fee = _decimal(position.get("entry_fee", "0"), "entry fee")
         available_loss_budget = _position_available_loss_budget(position)
         recognized_unrealized = max(raw_unrealized, -available_loss_budget)
         position["last_mark_price"] = str(mark)
