@@ -1026,7 +1026,7 @@ def render_paper_status(
             f"- Latest long / short allocation: **{long_weight * 100:.1f}% / "
             f"{short_weight * 100:.1f}%** of alternative gross notional."
         ),
-        f"- Latest volatility-matching leverage multiplier: **{multiplier:.3f}×**.",
+        f"- Gross-exposure multiplier (fixed): **{multiplier:.3f}×**.",
         f"- Estimated base volatility reduction before leverage: **{reduction * 100:+.2f}%**.",
         (
             f"- Volatility observations used: **{int(profile.get('observations', 0))}**; "
