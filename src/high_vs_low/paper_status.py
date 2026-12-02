@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .event_journal import order_event_batches, verify_event_batch
-from .mexc_portfolio import performance_summary
+from .mexc_portfolio import performance_summary, portfolio_nav
 
 ACCOUNT_ID = "mexc-usdt-forward-high-low-100usdt-v1"
 STRATEGY_ID = "high-low-ath-atl-cross-sectional-v1-100usdt"
@@ -482,20 +482,27 @@ def _equity_svg(
 
 def _nav_and_exposure(state: dict[str, Any]) -> dict[str, Decimal]:
     cash = _dec(state.get("cash"))
-    unrealized = ZERO
+    positions = state.get("positions", [])
+    ticker_by_instrument_id = {
+        int(position["instrument_id"]): {
+            "mark_price": position.get("last_mark_price", position.get("entry_price", "0"))
+        }
+        for position in positions
+    }
+    # Reuse the canonical margin-capped mark-to-market calculation. A separate
+    # raw-P&L implementation here would make dashboards disagree with the
+    # actual paper ledger and could reintroduce negative NAV after a gap.
+    nav = portfolio_nav(state, ticker_by_instrument_id)
+    unrealized = nav - cash
     long_notional = ZERO
     short_notional = ZERO
-    for position in state.get("positions", []):
+    for position in positions:
         quantity = _dec(position.get("quantity"))
-        entry = _dec(position.get("entry_price"))
-        mark = _dec(position.get("last_mark_price"), str(entry))
+        mark = _dec(position.get("last_mark_price"), str(position.get("entry_price", "0")))
         if position.get("side") == "long":
-            unrealized += (mark - entry) * quantity
             long_notional += quantity * mark
         else:
-            unrealized += (entry - mark) * quantity
             short_notional += quantity * mark
-    nav = cash + unrealized
     return {
         "cash": cash, "unrealized": unrealized, "nav": nav,
         "long_notional": long_notional, "short_notional": short_notional,
