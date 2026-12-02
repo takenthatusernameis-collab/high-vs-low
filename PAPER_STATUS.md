@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-02 02:47:40 UTC
-- Latest workflow run: [46793873041](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/46793873041) · run #31, attempt 1 · failure · schedule
+- Last report build: 2026-12-02 20:49:39 UTC
+- Latest workflow run: [46967445519](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/46967445519) · run #32, attempt 1 · failure · schedule
 - Latest processed daily candle: 2026-11-29 00:00:00 UTC
-- Latest account event: 2026-12-02 02:47:05 UTC
+- Latest account event: 2026-12-02 20:48:57 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -25,6 +25,8 @@
 | Unrealized P&L | +2.38720000 USDT |
 | Fees paid | 0.28551344 USDT |
 | Confirmed funding | +0.00000000 USDT |
+| Cumulative modeled liquidation shortfall | 0.00000000 USDT |
+| Margin model | `isolated_simulation_95pct_initial_margin_loss_cap` |
 | Gross exposure | 1.951× NAV |
 | Net exposure | 0.028× NAV |
 | Current drawdown from risk-window peak | +0.000% |
@@ -68,12 +70,12 @@ The live forward-paper strategy sizes the long and short legs independently towa
 
 This chart is a **visual-only counterfactual**, not an executed account. It reuses the primary strategy’s exact selected symbols, sides and rebalance timestamps; only the notional split changes. No alternative trade journal is created.
 
-At each rebalance, the quieter leg receives the larger share using inverse 30-completed-day realized volatility. The leverage overlay is the ratio of equal-exposure pair volatility to the inverse-volatility pair’s base estimated volatility. It increases modeled gross exposure only when the alternative has lower estimated volatility. Estimates use only data available at that rebalance.
+At each rebalance, the quieter leg receives the larger share using inverse 30-completed-day realized volatility. The path retains the same total gross exposure and 2x per-leg leverage cap as the primary book; no volatility-matching leverage overlay is applied. Estimates use only data available at that rebalance.
 
 - Latest long / short allocation: **15.4% / 84.6%** of alternative gross notional.
-- Latest volatility-matching leverage multiplier: **2.380×**.
+- Gross-exposure multiplier (fixed): **1.000×**.
 - Estimated base volatility reduction before leverage: **+57.99%**.
-- Volatility observations used: **30**; status: `RISK_MATCHED_INVERSE_VOLATILITY`.
+- Volatility observations used: **30**; status: `INVERSE_VOLATILITY_UNLEVERED`.
 
 ![Inverse-volatility alternative equity curve](alternative_path_equity_curve.svg)
 
