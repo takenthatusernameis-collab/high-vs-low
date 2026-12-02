@@ -97,6 +97,20 @@ def _daily_refresh_due(manifest: dict[str, Any], latest_bar_ms: int) -> bool:
     return last_covered_bar is None or latest_bar_ms > int(last_covered_bar)
 
 
+def _history_coverage_scope(
+    instruments: list[dict[str, Any]],
+    manifest_rows: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Select the strategy-relevant universe for the current-bar readiness gate.
+
+    Default behavior remains full-universe. Strategy wrappers may narrow this
+    to instruments they can actually rank/execute, while the full exchange
+    inventory and its coverage diagnostics remain visible in the report.
+    """
+    del manifest_rows
+    return instruments
+
+
 def _daily_refresh_candidates(
     instruments: list[dict[str, Any]],
     manifest_rows: dict[str, Any],
@@ -1951,10 +1965,15 @@ def _run() -> int:
     }
     lifecycle_counts = store.sync_universe(instruments, server_ms)
     latest_bar_ms = _last_completed_daily_bar(server_ms)
+    history_coverage_scope = _history_coverage_scope(
+        instruments, store.manifest["instruments"]
+    )
+    if not history_coverage_scope:
+        raise RuntimeError("The configured history-coverage scope is empty")
     bootstrap_completed, bootstrap_remaining, api_failures = _bootstrap_or_increment(
         client,
         store,
-        instruments,
+        history_coverage_scope,
         server_ms,
         latest_bar_ms,
         batch_size,
@@ -1987,7 +2006,9 @@ def _run() -> int:
     snapshot_rows = _snapshot_rows(instruments, ticker_by_id, server_ms)
     snapshot_path = store.save_snapshot(server_ms, snapshot_rows)
     history = store.load_all_candles()
-    missing_latest_bar = []
+    # Keep full-universe gaps visible, but gate the paper decision only on
+    # instruments in the configured strategy-coverage scope.
+    full_universe_missing_latest_bar = []
     for instrument in instruments:
         iid = int(instrument["instrument_id"])
         manifest_row = store.manifest["instruments"][str(iid)]
@@ -1998,16 +2019,32 @@ def _run() -> int:
                 or int(history[iid][-1]["timestamp_ms"]) < latest_bar_ms
             )
         ):
-            missing_latest_bar.append(iid)
+            full_universe_missing_latest_bar.append(iid)
 
-    daily_refresh_complete = _daily_refresh_complete(
+    scope_ids = {int(row["instrument_id"]) for row in history_coverage_scope}
+    missing_latest_bar = [
+        iid for iid in full_universe_missing_latest_bar if iid in scope_ids
+    ]
+    full_universe_daily_refresh_complete = _daily_refresh_complete(
         instruments, store.manifest["instruments"], latest_bar_ms
+    )
+    daily_refresh_complete = _daily_refresh_complete(
+        history_coverage_scope, store.manifest["instruments"], latest_bar_ms
+    )
+    missing_scope_tickers = [
+        int(row["instrument_id"])
+        for row in history_coverage_scope
+        if int(row["instrument_id"]) not in ticker_by_id
+    ]
+    full_universe_bootstrap_remaining = sum(
+        not bool(store.manifest["instruments"][str(row["instrument_id"])].get("bootstrap_complete"))
+        for row in instruments
     )
     history_coverage_pass = (
         bootstrap_remaining == 0
         and daily_refresh_complete
         and not api_failures
-        and not missing_tickers
+        and not missing_scope_tickers
         and not missing_latest_bar
     )
     # Rankings remain available as soon as any instrument has enough causal
@@ -2373,6 +2410,16 @@ def _run() -> int:
         "lifecycle_counts": lifecycle_counts,
         "bootstrap_completed_this_run": bootstrap_completed,
         "bootstrap_remaining": bootstrap_remaining,
+        "full_universe_bootstrap_remaining": full_universe_bootstrap_remaining,
+        "history_coverage_scope": getattr(
+            _history_coverage_scope, "__name__", "custom"
+        ),
+        "history_coverage_scope_instrument_count": len(history_coverage_scope),
+        "history_coverage_scope_daily_refresh_complete": daily_refresh_complete,
+        "history_coverage_scope_missing_ticker_count": len(missing_scope_tickers),
+        "history_coverage_scope_missing_latest_bar_count": len(missing_latest_bar),
+        "full_universe_daily_refresh_complete": full_universe_daily_refresh_complete,
+        "full_universe_missing_latest_bar_count": len(full_universe_missing_latest_bar),
         "candle_rows_stored": sum(len(rows) for rows in history.values()),
         "latest_completed_daily_bar_ms": latest_bar_ms,
         "missing_latest_bar_count": len(missing_latest_bar),
