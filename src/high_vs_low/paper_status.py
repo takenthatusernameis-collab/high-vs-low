@@ -126,11 +126,10 @@ def _risk_profile(
     ]
     equal_vol = _stddev(equal_returns)
     alternative_vol = _stddev(alternative_returns)
-    multiplier = (
-        max(ONE, equal_vol / alternative_vol)
-        if equal_vol > ZERO and alternative_vol > ZERO
-        else ONE
-    )
+    # Allocation-only counterfactual: never amplify gross exposure to match
+    # volatility. The ratio can become arbitrarily large when one leg's
+    # volatility estimate approaches zero.
+    multiplier = ONE
     reduction = (
         max(ZERO, ONE - alternative_vol / equal_vol)
         if equal_vol > ZERO
@@ -144,7 +143,7 @@ def _risk_profile(
         "alternative_base_volatility": alternative_vol,
         "estimated_volatility_reduction": reduction,
         "observations": len(returns),
-        "status": "RISK_MATCHED_INVERSE_VOLATILITY",
+        "status": "INVERSE_VOLATILITY_UNLEVERED",
     }
 
 
@@ -1017,10 +1016,9 @@ def render_paper_status(
         "",
         (
             "At each rebalance, the quieter leg receives the larger share using "
-            "inverse 30-completed-day realized volatility. The leverage overlay is "
-            "the ratio of equal-exposure pair volatility to the inverse-volatility "
-            "pair’s base estimated volatility. It increases modeled gross exposure "
-            "only when the alternative has lower estimated volatility. Estimates "
+            "inverse 30-completed-day realized volatility. The path retains the "
+            "same total gross exposure and 2x per-leg leverage cap as the primary "
+            "book; no volatility-matching leverage overlay is applied. Estimates "
             "use only data available at that rebalance."
         ),
         "",
