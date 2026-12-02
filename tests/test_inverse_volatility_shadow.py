@@ -16,7 +16,8 @@ def test_inverse_volatility_path_weights_quieter_leg_more_heavily() -> None:
             rows.append({"timestamp_ms": (day + 1) * 86_400_000, "close": str(price)})
         history[iid] = rows
     profile = _risk_profile(1, 2, history, 31 * 86_400_000)
-    assert profile["status"] == "RISK_MATCHED_INVERSE_VOLATILITY"
+    assert profile["status"] == "INVERSE_VOLATILITY_UNLEVERED"
+    assert profile["leverage_multiplier"] == Decimal("1")
     assert profile["long_weight"] > Decimal("0.5")
     assert profile["short_weight"] < Decimal("0.5")
     assert profile["observations"] == 30
