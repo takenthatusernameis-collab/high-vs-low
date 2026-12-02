@@ -118,6 +118,8 @@ def initial_portfolio_state(
         "realized_gross_pnl": "0",
         "fees_paid": "0",
         "confirmed_funding": "0",
+        "liquidation_shortfall_usdt": "0",
+        "margin_model": "isolated_simulation_95pct_initial_margin_loss_cap",
         "positions": [],
         "closed_trade_net_pnls": [],
         "partial_realized_net_pnls": [],
