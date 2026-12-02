@@ -171,7 +171,11 @@ def _resolve_batch_size(requested_batch_size: int, available_count: int) -> int:
 
 
 def _cycle_status_requires_attention(status: str) -> bool:
-    """Keep blocked decisions visible as failed workflow runs, not green monitoring."""
+    """Fail on broken cycles, but treat a sound execution-risk rejection as NO_TRADE."""
+    # A fully evaluated pair rejected by the unchanged market-impact limit is a
+    # successful fail-closed paper decision, not a broken data/engine cycle.
+    if status.startswith("DAILY_REFRESH_BLOCKED:ExecutionImpactExceeded:"):
+        return False
     return status.startswith((
         "BLOCKED_",
         "REBALANCE_BLOCKED:",
