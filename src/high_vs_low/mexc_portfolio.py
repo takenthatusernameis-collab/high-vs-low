@@ -18,6 +18,10 @@ ONE = Decimal("1")
 DEFAULT_INITIAL_CAPITAL = Decimal("100")
 DEFAULT_DAILY_DRAWDOWN_LIMIT = Decimal("0.25")
 DEFAULT_LEVERAGE = Decimal("2")
+# Isolated-margin safety model: reserve 5% of each leg's initial margin for
+# maintenance/liquidation and execution uncertainty. This is a conservative
+# simulation assumption, not a claim about MEXC's exact liquidation formula.
+MAINTENANCE_MARGIN_RESERVE_FRACTION = Decimal("0.05")
 
 
 def _decimal(value: object, field: str) -> Decimal:
@@ -28,6 +32,72 @@ def _decimal(value: object, field: str) -> Decimal:
     if not result.is_finite():
         raise ValueError(f"Non-finite {field}")
     return result
+
+
+def _position_margin_usdt(position: dict[str, Any]) -> Decimal:
+    """Return recorded initial margin, with a legacy-safe notional/leverage fallback."""
+    if position.get("initial_margin_usdt") is not None:
+        margin = _decimal(position["initial_margin_usdt"], "initial margin")
+    else:
+        quantity = _decimal(position["quantity"], "position quantity")
+        entry = _decimal(position["entry_price"], "entry price")
+        leverage = _decimal(position.get("leverage", "1"), "position leverage")
+        if leverage <= ZERO:
+            raise ValueError("Position leverage must be positive")
+        margin = quantity * entry / leverage
+    if margin <= ZERO:
+        raise ValueError("Initial margin must be positive")
+    return margin
+
+
+def _position_available_loss_budget(
+    position: dict[str, Any],
+    *,
+    include_entry_fee: bool = True,
+) -> Decimal:
+    """Adverse price-loss budget after reserving maintenance margin and entry fees."""
+    budget = _position_margin_usdt(position) * (
+        ONE - MAINTENANCE_MARGIN_RESERVE_FRACTION
+    )
+    if include_entry_fee:
+        budget -= _decimal(position.get("entry_fee", "0"), "entry fee")
+    return max(ZERO, budget)
+
+
+def _position_liquidation_price(position: dict[str, Any]) -> Decimal:
+    """Approximate conservative isolated-margin liquidation trigger price."""
+    quantity = _decimal(position["quantity"], "position quantity")
+    entry = _decimal(position["entry_price"], "entry price")
+    if quantity <= ZERO or entry <= ZERO:
+        raise ValueError("Position quantity and entry price must be positive")
+    loss_budget = _position_available_loss_budget(position)
+    if position["side"] == "long":
+        return max(ZERO, entry - loss_budget / quantity)
+    if position["side"] == "short":
+        return entry + loss_budget / quantity
+    raise ValueError("Position side must be long or short")
+
+
+def _recognize_margin_limited_pnl(
+    raw_realized_pnl: Decimal,
+    position_margin_usdt: Decimal,
+    *,
+    allocated_entry_fee: Decimal = ZERO,
+    exit_fee: Decimal = ZERO,
+) -> tuple[Decimal, Decimal]:
+    """Cap modeled adverse P&L at isolated margin and disclose any gap shortfall.
+
+    The recognized loss includes the already-paid entry fee and the current exit
+    fee in its budget. The excess raw mark/fill loss is retained as a separate
+    diagnostic instead of silently turning paper-account NAV negative.
+    """
+    maximum_net_loss = position_margin_usdt * (
+        ONE - MAINTENANCE_MARGIN_RESERVE_FRACTION
+    )
+    loss_floor = -maximum_net_loss + allocated_entry_fee + exit_fee
+    recognized = max(raw_realized_pnl, loss_floor)
+    shortfall = max(ZERO, recognized - raw_realized_pnl)
+    return recognized, shortfall
 
 
 def initial_portfolio_state(
@@ -81,12 +151,19 @@ def portfolio_nav(
             quantity=_decimal(position["quantity"], "position quantity"),
             entry_price=_decimal(position["entry_price"], "entry price"),
         )
-        unrealized += model.unrealized_pnl(mark)
+        raw_unrealized = model.unrealized_pnl(mark)
+        entry_fee = _decimal(position.get("entry_fee", "0"), "entry fee")
+        available_loss_budget = _position_available_loss_budget(position)
+        recognized_unrealized = max(raw_unrealized, -available_loss_budget)
         position["last_mark_price"] = str(mark)
-    nav = (
-        _decimal(state["cash"], "cash")
-        + unrealized
-    )
+        position["last_raw_unrealized_pnl_usdt"] = str(raw_unrealized)
+        position["last_recognized_unrealized_pnl_usdt"] = str(recognized_unrealized)
+        position["last_liquidation_shortfall_usdt"] = str(
+            max(ZERO, recognized_unrealized - raw_unrealized)
+        )
+        position["liquidation_price"] = str(_position_liquidation_price(position))
+        unrealized += recognized_unrealized
+    nav = _decimal(state["cash"], "cash") + unrealized
     if not nav.is_finite():
         raise ValueError("Portfolio NAV is non-finite")
     return nav
@@ -145,6 +222,7 @@ def open_paper_position(
         "last_funding_timestamp_ms": int(timestamp_ms),
         "unresolved_funding_count": 0,
     }
+    position["liquidation_price"] = str(_position_liquidation_price(position))
     state.setdefault("positions", []).append(position)
     return position
 
@@ -189,13 +267,13 @@ def increase_paper_position(
         _decimal(position.get("entry_fee", "0"), "entry fee") + fee
     )
     position["initial_margin_usdt"] = str(
-        _decimal(position["initial_margin_usdt"], "initial margin")
-        + fill.notional / leverage
+        _position_margin_usdt(position) + fill.notional / leverage
     )
     current_mark = _decimal(
         ticker.get("mark_price", fill.average_price), "rebalance mark price"
     )
     position["last_mark_price"] = str(current_mark)
+    position["liquidation_price"] = str(_position_liquidation_price(position))
     candidate_stop = (
         average_entry - atr * stop_atr_multiple
         if position["side"] == "long"
@@ -247,7 +325,7 @@ def reduce_paper_position(
     fill: SimulatedFill,
     timestamp_ms: int,
 ) -> dict[str, Any]:
-    """Realize only the requested slice; leave the rest of the position open."""
+    """Realize a slice while respecting its pro-rata isolated-margin loss budget."""
     expected_side = "sell" if position["side"] == "long" else "buy"
     if fill.side != expected_side or not fill.complete:
         raise ValueError("Rebalance reduction fill side or completeness is invalid")
@@ -264,31 +342,40 @@ def reduce_paper_position(
         quantity=reduced_quantity,
         entry_price=_decimal(position["entry_price"], "entry price"),
     )
-    realized = model.unrealized_pnl(fill.average_price)
+    raw_realized = model.unrealized_pnl(fill.average_price)
     old_entry_fee = _decimal(position.get("entry_fee", "0"), "entry fee")
     allocated_entry_fee = old_entry_fee * reduced_quantity / old_quantity
     remaining_entry_fee = old_entry_fee - allocated_entry_fee
     exit_fee = fill.fee
     remaining_quantity = old_quantity - reduced_quantity
-    leverage = _decimal(position["leverage"], "position leverage")
+    old_margin = _position_margin_usdt(position)
+    released_margin = old_margin * reduced_quantity / old_quantity
+    recognized_realized, liquidation_shortfall = _recognize_margin_limited_pnl(
+        raw_realized,
+        released_margin,
+        allocated_entry_fee=allocated_entry_fee,
+        exit_fee=exit_fee,
+    )
 
     state["cash"] = str(
-        _decimal(state["cash"], "cash") + realized - exit_fee
+        _decimal(state["cash"], "cash") + recognized_realized - exit_fee
     )
     state["realized_gross_pnl"] = str(
-        _decimal(state["realized_gross_pnl"], "realized gross PnL") + realized
+        _decimal(state["realized_gross_pnl"], "realized gross PnL")
+        + recognized_realized
     )
     state["fees_paid"] = str(_decimal(state["fees_paid"], "fees") + exit_fee)
-    partial_net = realized - allocated_entry_fee - exit_fee
+    state["liquidation_shortfall_usdt"] = str(
+        _decimal(state.get("liquidation_shortfall_usdt", "0"), "liquidation shortfall")
+        + liquidation_shortfall
+    )
+    partial_net = recognized_realized - allocated_entry_fee - exit_fee
     state.setdefault("partial_realized_net_pnls", []).append(str(partial_net))
 
     position["quantity"] = str(remaining_quantity)
     position["entry_fee"] = str(remaining_entry_fee)
-    position["initial_margin_usdt"] = str(
-        remaining_quantity
-        * _decimal(position["entry_price"], "entry price")
-        / leverage
-    )
+    position["initial_margin_usdt"] = str(old_margin - released_margin)
+    position["liquidation_price"] = str(_position_liquidation_price(position))
     position["last_funding_timestamp_ms"] = max(
         int(position.get("last_funding_timestamp_ms", 0)), int(timestamp_ms)
     )
@@ -302,12 +389,15 @@ def reduce_paper_position(
         "remaining_quantity": str(remaining_quantity),
         "entry_price": str(position["entry_price"]),
         "exit_price": str(fill.average_price),
-        "realized_gross_pnl": str(realized),
+        "raw_realized_gross_pnl": str(raw_realized),
+        "recognized_realized_gross_pnl": str(recognized_realized),
+        "liquidation_shortfall_usdt": str(liquidation_shortfall),
         "allocated_entry_fee": str(allocated_entry_fee),
         "exit_fee": str(exit_fee),
         "partial_realized_net_pnl": str(partial_net),
         "shortfall_bps": str(fill.shortfall_bps),
     }
+
 
 def close_paper_position(
     state: dict[str, Any],
@@ -315,6 +405,7 @@ def close_paper_position(
     fill: SimulatedFill,
     timestamp_ms: int,
 ) -> dict[str, Any]:
+    """Close a position with an explicit isolated-margin loss cap and shortfall."""
     expected_side = "sell" if position["side"] == "long" else "buy"
     if fill.side != expected_side or not fill.complete:
         raise ValueError("Exit fill side or completeness is invalid")
@@ -326,15 +417,28 @@ def close_paper_position(
         quantity=_decimal(position["quantity"], "position quantity"),
         entry_price=_decimal(position["entry_price"], "entry price"),
     )
-    realized = model.unrealized_pnl(fill.average_price)
+    raw_realized = model.unrealized_pnl(fill.average_price)
     exit_fee = fill.fee
     entry_fee = _decimal(position.get("entry_fee", "0"), "entry fee")
-    state["cash"] = str(_decimal(state["cash"], "cash") + realized - exit_fee)
+    recognized_realized, liquidation_shortfall = _recognize_margin_limited_pnl(
+        raw_realized,
+        _position_margin_usdt(position),
+        allocated_entry_fee=entry_fee,
+        exit_fee=exit_fee,
+    )
+    state["cash"] = str(
+        _decimal(state["cash"], "cash") + recognized_realized - exit_fee
+    )
     state["realized_gross_pnl"] = str(
-        _decimal(state["realized_gross_pnl"], "realized gross PnL") + realized
+        _decimal(state["realized_gross_pnl"], "realized gross PnL")
+        + recognized_realized
     )
     state["fees_paid"] = str(_decimal(state["fees_paid"], "fees") + exit_fee)
-    net_trade = realized - entry_fee - exit_fee
+    state["liquidation_shortfall_usdt"] = str(
+        _decimal(state.get("liquidation_shortfall_usdt", "0"), "liquidation shortfall")
+        + liquidation_shortfall
+    )
+    net_trade = recognized_realized - entry_fee - exit_fee
     state.setdefault("closed_trade_net_pnls", []).append(str(net_trade))
     state["positions"] = [
         row for row in state.get("positions", [])
@@ -347,7 +451,9 @@ def close_paper_position(
         "quantity": str(fill.filled_quantity),
         "entry_price": str(position["entry_price"]),
         "exit_price": str(fill.average_price),
-        "realized_gross_pnl": str(realized),
+        "raw_realized_gross_pnl": str(raw_realized),
+        "recognized_realized_gross_pnl": str(recognized_realized),
+        "liquidation_shortfall_usdt": str(liquidation_shortfall),
         "entry_fee": str(entry_fee),
         "exit_fee": str(exit_fee),
         "net_trade_pnl": str(net_trade),
@@ -414,11 +520,20 @@ def update_trailing_stop(
 
 
 def stop_is_triggered(position: dict[str, Any], last_price: Decimal) -> bool:
+    """Trigger the tighter of the strategy ATR stop and the margin safety price."""
+    if not last_price.is_finite() or last_price <= ZERO:
+        return False
     stop = _decimal(position["stop_price"], "stop price")
+    liquidation = _decimal(
+        position.get("liquidation_price", _position_liquidation_price(position)),
+        "liquidation price",
+    )
     if position["side"] == "long":
-        return last_price <= stop
+        thresholds = [value for value in (stop, liquidation) if value > ZERO]
+        return last_price <= max(thresholds)
     if position["side"] == "short":
-        return last_price >= stop
+        thresholds = [value for value in (stop, liquidation) if value > ZERO]
+        return last_price >= min(thresholds)
     raise ValueError("Position side must be long or short")
 
 
@@ -715,6 +830,10 @@ def account_report(
         "nav": str(nav),
         "realized_gross_pnl": state["realized_gross_pnl"],
         "unrealized_pnl": str(nav - _decimal(state["cash"], "cash")),
+        "liquidation_shortfall_usdt": str(
+            _decimal(state.get("liquidation_shortfall_usdt", "0"), "liquidation shortfall")
+        ),
+        "margin_model": "isolated_simulation_95pct_initial_margin_loss_cap",
         "fees_paid": state["fees_paid"],
         "confirmed_funding": state["confirmed_funding"],
         "gross_exposure": str(exposure["gross_exposure"]),
