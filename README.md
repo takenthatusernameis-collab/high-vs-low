@@ -14,7 +14,7 @@ No Trend-Quality, EMA, Q/B or momentum signal is used. “All-time” means earl
 ## Independent portfolio paths
 
 - Primary paper account: one long and one short, each targeting approximately 1× NAV USDT notional (50% NAV margin at 2× leverage), with independent lot rounding, simulated order-book fills, fees, slippage and funding.
-- Inverse-volatility counterfactual: uses the exact same selected pair and rebalance timestamps. It allocates more gross notional to the lower-volatility leg based on 30 completed daily returns and applies the inherited volatility-matching overlay only when pair volatility is lower. This is a shadow path, not a second account or order stream.
+- Inverse-volatility counterfactual: uses the exact same selected pair and rebalance timestamps. It reallocates the same total gross notional toward the lower-volatility leg based on 30 completed daily returns. It applies no volatility-matching leverage overlay, so gross exposure stays equal to the primary path. This is a shadow path, not a second account or order stream.
 
 Only the equal-notional path writes primary account state and drives risk controls. Both curves are reported separately.
 
