@@ -814,6 +814,11 @@ def render_paper_status(
         latest_state_time = latest_event.get("occurred_at_ms")
         fees_paid = _dec(state.get("fees_paid"))
         confirmed_funding = _dec(state.get("confirmed_funding"))
+        liquidation_shortfall = _dec(state.get("liquidation_shortfall_usdt"))
+        margin_model = str(state.get(
+            "margin_model",
+            "isolated_simulation_95pct_initial_margin_loss_cap",
+        ))
     else:
         state = None
         initial = INITIAL_CAPITAL
@@ -839,6 +844,8 @@ def render_paper_status(
         metrics, positions, current_dd = {}, [], ZERO
         latest_bar, latest_state_time = None, None
         fees_paid, confirmed_funding = ZERO, ZERO
+        liquidation_shortfall = ZERO
+        margin_model = "isolated_simulation_95pct_initial_margin_loss_cap"
         account_state = "READY — WAITING FOR FIRST FINANCIAL PAPER EVENT"
 
     equal_svg_path.parent.mkdir(parents=True, exist_ok=True)
@@ -958,6 +965,8 @@ def render_paper_status(
         f"| Unrealized P&L | {snapshot['unrealized']:+,.8f} USDT |",
         f"| Fees paid | {fees_paid:,.8f} USDT |",
         f"| Confirmed funding | {confirmed_funding:+,.8f} USDT |",
+        f"| Cumulative modeled liquidation shortfall | {liquidation_shortfall:,.8f} USDT |",
+        f"| Margin model | `{margin_model}` |",
         f"| Gross exposure | {snapshot['gross_exposure']:.3f}× NAV |",
         f"| Net exposure | {snapshot['net_exposure']:.3f}× NAV |",
         f"| Current drawdown from risk-window peak | {current_dd * 100:+.3f}% |",
