@@ -7,9 +7,9 @@
   "emergency_exits": [],
   "emergency_risk_status": "UNAVAILABLE_STALE_OR_MISSING_POSITION_MARK",
   "entry_retry": {
-    "attempt_count": 2,
+    "attempt_count": 3,
     "daily_bar_timestamp_ms": 1796256000000,
-    "error": "ExecutionImpactExceeded: Modeled shortfall 16.89071935954094264096809000 bps exceeds limit 10 bps",
+    "error": "MEXCExecutionUnavailable: No candidate pair passed independent NAV sizing and public-depth checks; 5 fill attempt(s) failed; last failure: TLNSTOCK_USDT: ExecutionImpactExceeded: Modeled shortfall 44.84304932735426008968610000",
     "status": "RETRY_EXECUTION_BLOCKED"
   },
   "excluded_or_unranked_sample": [],
@@ -37,20 +37,20 @@
   "portfolio": null,
   "portfolio_snapshot": null,
   "position_ticker_errors": [
-    "DISSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1796349544234, age_ms=-9576, mark_price=129.9)",
-    "TRY_USDT: ticker failed freshness gate (timestamp_ms=1796349544234, age_ms=-9576, mark_price=0.01964)"
+    "DISSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1796391712992, age_ms=-12807, mark_price=131.02)",
+    "TRY_USDT: ticker failed freshness gate (timestamp_ms=1796391712992, age_ms=-12807, mark_price=0.01965)"
   ],
   "private_endpoints_used": false,
   "provider": "mexc",
   "research_long_top": [],
   "research_refresh_performed": false,
   "research_short_top": [],
-  "run_utc": "2026-12-04T01:58:54.658000+00:00",
+  "run_utc": "2026-12-04T13:41:40.185000+00:00",
   "state_event": {
-    "batch_hash": "bce005abd70dfa45eddfaaff0b04abde3f84a72854e9c4a67978d75c4e18b35d",
-    "commit_sha": "d04de774769747a80eeb11e2570fa7981f04d822",
+    "batch_hash": "64ca2301a6115233bcbe3b1d7035b88896ff272381ae354af8b7efc150c76340",
+    "commit_sha": "1a0373168c45d5a871823450bbee8c1274d2d805",
     "created": true,
-    "path": "events/2026/12/snapshot-1796349534658.json"
+    "path": "events/2026/12/snapshot-1796391700185.json"
   },
   "state_write_mode": "UNPROTECTED_SINGLE_WRITER_APPEND_ONLY",
   "ticker_coverage": 0,
