@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-07 01:41:41 UTC
-- Latest workflow run: [47727351515](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/47727351515) · run #47, attempt 1 · success · schedule
+- Last report build: 2026-12-07 07:06:47 UTC
+- Latest workflow run: [47769077458](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/47769077458) · run #48, attempt 1 · success · schedule
 - Latest processed daily candle: 2026-12-06 00:00:00 UTC
-- Latest account event: 2026-12-07 01:40:49 UTC
+- Latest account event: 2026-12-07 07:06:18 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,15 +19,15 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **89.96230369 USDT** |
-| Total return | -10.038% |
+| **NAV** | **89.99805369 USDT** |
+| Total return | -10.002% |
 | Cash | 89.98841369 USDT |
-| Unrealized P&L | -0.02611000 USDT |
+| Unrealized P&L | +0.00964000 USDT |
 | Fees paid | 0.39158631 USDT |
 | Confirmed funding | +0.00000000 USDT |
 | Cumulative modeled liquidation shortfall | 0.00000000 USDT |
 | Margin model | `isolated_simulation_95pct_initial_margin_loss_cap` |
-| Gross exposure | 2.000× NAV |
+| Gross exposure | 2.001× NAV |
 | Net exposure | 0.001× NAV |
 | Current drawdown from risk-window peak | +0.000% |
 | Lifetime / cross-session maximum drawdown | -15.155% |
@@ -57,14 +57,14 @@
 | 2026-12-05 00:00:00 UTC | 89.63048656 | 90.35088656 | +0.000% | 1 |
 | 2026-12-06 00:00:00 UTC | 90.35088656 | 90.44248656 | +0.000% | 1 |
 | 2026-12-07 00:00:00 UTC | 90.13848656 | 90.13848656 | +0.000% | 1 |
-| 2026-12-07 01:41:09 UTC | 89.96230369 | 89.96230369 | +0.000% | 1 |
+| 2026-12-07 01:41:09 UTC | 89.96230369 | 89.99805369 | +0.000% | 2 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| MOSTOCK_USDT | long | 1.135 | 79.30569162995594713656387665 | 79.29 | 89.994150 |
-| EUR_USDT | short | 83 | 1.0834 | 1.0835 | 89.930500 |
+| MOSTOCK_USDT | long | 1.135 | 79.30569162995594713656387665 | 79.38 | 90.096300 |
+| EUR_USDT | short | 83 | 1.0834 | 1.0843 | 89.996900 |
 
 ## Primary path — equal exposure
 
