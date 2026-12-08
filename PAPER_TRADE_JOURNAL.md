@@ -5,9 +5,9 @@
 - Account: `mexc-usdt-forward-high-low-100usdt-v1`
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
-- Generated: 2026-12-07 23:49:18 UTC
-- Latest workflow: [47947885541](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/47947885541)
-- Recorded primary events: **18**
+- Generated: 2026-12-08 10:52:47 UTC
+- Latest workflow: [48039012421](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/48039012421)
+- Recorded primary events: **22**
 
 | Timestamp (UTC) | Symbol | Side | Action | Quantity | Price | Fee (USDT) | Realized net P&L (USDT) | Funding (USDT) | Event ID |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -29,5 +29,9 @@
 | 2026-12-07 01:40:49 UTC | TRY_USDT | short | CLOSED | 4400 | 0.01969 | 0.034654400 | — | — | `daily_portfolio_decision-daily-1796515200000` |
 | 2026-12-07 01:41:09 UTC | MOSTOCK_USDT | long | OPENED | 1.135 | 79.30569162995594713656387665 | 0.018002392 | — | — | `daily_portfolio_decision-daily-1796515200000` |
 | 2026-12-07 01:41:09 UTC | EUR_USDT | short | OPENED | 83 | 1.0834 | 0.03596888 | — | — | `daily_portfolio_decision-daily-1796515200000` |
+| 2026-12-08 10:51:55 UTC | MOSTOCK_USDT | long | CLOSED | 1.135 | 79.30569162995594713656387665 | 0.018002392 | — | — | `daily_portfolio_decision-daily-1796601600000` |
+| 2026-12-08 10:51:55 UTC | EUR_USDT | short | CLOSED | 83 | 1.0834 | 0.03596888 | — | — | `daily_portfolio_decision-daily-1796601600000` |
+| 2026-12-08 10:52:15 UTC | DISSTOCK_USDT | long | OPENED | 0.67 | 132.62 | 0.01777108 | — | — | `daily_portfolio_decision-daily-1796601600000` |
+| 2026-12-08 10:52:15 UTC | FF_USDT | short | OPENED | 1828 | 0.04844 | 0.017709664 | — | — | `daily_portfolio_decision-daily-1796601600000` |
 
 This journal covers only the primary paper account. The inverse-volatility alternative path has no separate trade journal, positions or event stream.
