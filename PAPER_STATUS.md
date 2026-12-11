@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-11 04:53:56 UTC
-- Latest workflow run: [48712817401](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/48712817401) · run #59, attempt 1 · success · schedule
+- Last report build: 2026-12-11 14:17:19 UTC
+- Latest workflow run: [48800545736](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/48800545736) · run #60, attempt 1 · success · schedule
 - Latest processed daily candle: 2026-12-10 00:00:00 UTC
-- Latest account event: 2026-12-11 04:52:43 UTC
+- Latest account event: 2026-12-11 14:16:31 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,18 +19,18 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **64.55062930 USDT** |
-| Total return | -35.449% |
+| **NAV** | **63.80402930 USDT** |
+| Total return | -36.196% |
 | Cash | 64.68222930 USDT |
-| Unrealized P&L | -0.13160000 USDT |
+| Unrealized P&L | -0.87820000 USDT |
 | Fees paid | 0.67623870 USDT |
 | Confirmed funding | +0.00000000 USDT |
 | Cumulative modeled liquidation shortfall | 0.00000000 USDT |
 | Margin model | `isolated_simulation_95pct_initial_margin_loss_cap` |
-| Gross exposure | 1.985× NAV |
-| Net exposure | 0.016× NAV |
-| Current drawdown from risk-window peak | +0.000% |
-| Lifetime / cross-session maximum drawdown | -37.249% |
+| Gross exposure | 2.023× NAV |
+| Net exposure | 0.028× NAV |
+| Current drawdown from risk-window peak | -1.157% |
+| Lifetime / cross-session maximum drawdown | -37.975% |
 | Worst risk-session maximum drawdown | -4.701% |
 | Sharpe ratio | Unavailable — sample gate not met |
 | Sortino ratio | Unavailable — sample gate not met |
@@ -65,14 +65,14 @@
 | 2026-12-10 00:00:00 UTC | 65.11304250 | 65.11304250 | +0.000% | 1 |
 | 2026-12-10 11:19:18 UTC | 64.99392980 | 64.81262980 | -0.279% | 2 |
 | 2026-12-11 00:00:00 UTC | 64.87502980 | 64.87502980 | +0.000% | 1 |
-| 2026-12-11 04:53:06 UTC | 64.55062930 | 64.55062930 | +0.000% | 1 |
+| 2026-12-11 04:53:06 UTC | 64.55062930 | 63.80402930 | -1.157% | 2 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| DISSTOCK_USDT | long | 0.48 | 132.46 | 132.39 | 63.547200 |
-| HIMSSTOCK_USDT | short | 4.9 | 13.16 | 13.18 | 64.582000 |
+| DISSTOCK_USDT | long | 0.48 | 132.46 | 132.57 | 63.633600 |
+| HIMSSTOCK_USDT | short | 4.9 | 13.16 | 13.35 | 65.415000 |
 
 ## Primary path — equal exposure
 
