@@ -1,5 +1,5 @@
 {
-  "last_run_utc": "2026-12-12T11:59:46.735000+00:00",
+  "last_run_utc": "2026-12-12T14:09:31.575000+00:00",
   "portfolio_state": {
     "account_id": "mexc-usdt-forward-high-low-100usdt-v1",
     "cash": "64.73587069520000000000000003",
@@ -1072,13 +1072,32 @@
         "short_notional_usdt": "64.740",
         "timestamp_ms": 1797076813810,
         "utc_date": "2026-12-12"
+      },
+      {
+        "daily_drawdown_pct": "0",
+        "daily_peak_nav": "64.73587069520000000000000003",
+        "daily_return_pct": "-0.8059207130418028202988274700",
+        "daily_starting_nav": "65.26182929520000000000000003",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "daily_portfolio_full_refresh",
+        "drawdown_window_starting_nav": "64.73587069520000000000000003",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "1.926916231455726722943227335",
+        "long_notional_usdt": "60.00060",
+        "nav": "64.73587069520000000000000003",
+        "roi_pct": "-35.26412930479999999999999997",
+        "short_notional_usdt": "64.740",
+        "timestamp_ms": 1797084571575,
+        "utc_date": "2026-12-12"
       }
     ],
     "fees_paid": "0.7515973048",
     "initial_capital": "100",
     "last_decision_attempt_daily_bar_ms": 1796947200000,
     "last_processed_daily_bar_ms": 1796947200000,
-    "last_snapshot_ms": 1797076813810,
+    "last_snapshot_ms": 1797084571575,
     "liquidation_shortfall_usdt": "0",
     "partial_realized_net_pnls": [],
     "pending_entry_signal": null,
@@ -1132,13 +1151,13 @@
     "schema_version": 1,
     "status": "INITIALIZED_PAPER_ONLY",
     "strategy_id": "high-low-ath-atl-cross-sectional-v1-100usdt",
-    "unresolved_funding_count": 2
+    "unresolved_funding_count": 0
   },
   "schema_version": 1,
   "state_event": {
-    "batch_hash": "6bc688fbc0e9db8179123039f1a769fe4503f34b4fa7731609c101cd6502e738",
-    "commit_sha": "2dd2a40bc41cb4623d8d8860445fbd653387207e",
+    "batch_hash": "1871112b09129093118b490edd7862b87d70d9771c4cb2dd714fbc0450947d81",
+    "commit_sha": "c8c6e1dfa7fcd4eb012e8179906469892b3e89b1",
     "created": true,
-    "path": "events/2026/12/daily-1796947200000.json"
+    "path": "events/2026/12/snapshot-1797084571575.json"
   }
 }
