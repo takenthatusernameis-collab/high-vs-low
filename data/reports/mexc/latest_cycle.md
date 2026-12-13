@@ -1,12 +1,12 @@
 # MEXC High-Low ATH/ATL Paper Research
 
-- Run (UTC): 2026-12-13T12:28:27.187000+00:00
+- Run (UTC): 2026-12-13T18:28:48.602000+00:00
 - Active cross-margin USDT perpetuals: not refreshed in snapshot mode
 - Bootstrap remaining: not refreshed in snapshot mode
 - History coverage gate: not checked in snapshot mode
 - State write mode: UNPROTECTED_SINGLE_WRITER_APPEND_ONLY
 - Paper simulation enabled: True
-- Decision: UNAVAILABLE_STALE_OR_MISSING_POSITION_MARK
+- Decision: MONITORING_ONLY_NO_STRATEGY_DECISIONS
 
 ## Research long ranking — closest to ATH
 
@@ -20,7 +20,7 @@
 
 ## Data completeness
 
-- Ticker coverage: 0
+- Ticker coverage: 2
 - Missing latest daily bars: 0
 - All-time history verified: not refreshed
 - All-time history unverified: not refreshed
@@ -31,6 +31,33 @@
 
 ## Portfolio accounting
 
-Not initialized. Ranking and market-data collection do not imply a paper account. The fresh-checkout recovery probe must be verified and the explicit paper-state writer enabled.
+- Currency: USDT
+- Cash: 64.62809527520000000000000003
+- NAV: 64.39709527520000000000000003
+- Realized gross P&L: -34.53353199999999999999999997
+- Unrealized P&L: -0.23100000000000000000000000
+- Fees paid: 0.8383727248
+- Confirmed funding: 0
+- Gross exposure: 1.934383833116347393098729024
+- Net exposure: -0.07081530588470843010120627389
+- Open positions: 2
+- Closed trades: 20
+- Performance report status: METRICS_UNAVAILABLE
+
+## Daily equity curve
+
+| UTC daily bar | NAV (USDT) |
+|---|---:|
+| 2026-11-24T00:00:00+00:00 | 100.031878640 |
+| 2026-11-25T00:00:00+00:00 | 97.033289780 |
+| 2026-11-26T00:00:00+00:00 | 92.04761514000000000000000002 |
+| 2026-11-29T00:00:00+00:00 | 87.79888656000000000000000002 |
+| 2026-12-06T00:00:00+00:00 | 89.96230368800000000000000002 |
+| 2026-12-07T00:00:00+00:00 | 88.49010288400000000000000002 |
+| 2026-12-08T00:00:00+00:00 | 65.72236449880000000000000003 |
+| 2026-12-09T00:00:00+00:00 | 64.99392979520000000000000003 |
+| 2026-12-10T00:00:00+00:00 | 64.55062929520000000000000003 |
+| 2026-12-11T00:00:00+00:00 | 64.73587069520000000000000003 |
+| 2026-12-12T00:00:00+00:00 | 64.39709527520000000000000003 |
 
 No exchange orders were submitted. All execution records are simulated.
