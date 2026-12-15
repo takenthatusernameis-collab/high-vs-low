@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-14 13:12:48 UTC
-- Latest workflow run: [49294094817](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/49294094817) · run #68, attempt 1 · failure · schedule
+- Last report build: 2026-12-15 06:11:03 UTC
+- Latest workflow run: [49472914191](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/49472914191) · run #69, attempt 1 · success · schedule
 - Latest processed daily candle: 2026-12-12 00:00:00 UTC
-- Latest account event: 2026-12-14 13:11:43 UTC
+- Latest account event: 2026-12-15 06:10:16 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,16 +19,16 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **68.67359528 USDT** |
-| Total return | -31.326% |
+| **NAV** | **72.56689528 USDT** |
+| Total return | -27.433% |
 | Cash | 64.62809528 USDT |
-| Unrealized P&L | +4.04550000 USDT |
+| Unrealized P&L | +7.93880000 USDT |
 | Fees paid | 0.83837272 USDT |
 | Confirmed funding | +0.00000000 USDT |
 | Cumulative modeled liquidation shortfall | 0.00000000 USDT |
 | Margin model | `isolated_simulation_95pct_initial_margin_loss_cap` |
-| Gross exposure | 1.752× NAV |
-| Net exposure | 0.004× NAV |
+| Gross exposure | 1.604× NAV |
+| Net exposure | 0.050× NAV |
 | Current drawdown from risk-window peak | +0.000% |
 | Lifetime / cross-session maximum drawdown | -37.975% |
 | Worst risk-session maximum drawdown | -4.701% |
@@ -71,13 +71,14 @@
 | 2026-12-13 00:00:00 UTC | 64.72747070 | 64.72747070 | +0.000% | 1 |
 | 2026-12-13 03:47:46 UTC | 64.39709528 | 64.39709528 | +0.000% | 2 |
 | 2026-12-14 00:00:00 UTC | 64.39709528 | 68.67359528 | +0.000% | 1 |
+| 2026-12-15 00:00:00 UTC | 68.67359528 | 72.56689528 | +0.000% | 1 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| USDC_USDT | long | 60 | 1.00007 | 1.00012 | 60.007200 |
-| NANYAPCBSTOCK_USDT | short | 3.85 | 16.71 | 15.66 | 60.291000 |
+| USDC_USDT | long | 60 | 1.00007 | 1.0002 | 60.012000 |
+| NANYAPCBSTOCK_USDT | short | 3.85 | 16.71 | 14.65 | 56.402500 |
 
 ## Primary path — equal exposure
 
