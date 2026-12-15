@@ -1,103 +1,36 @@
 # MEXC High-Low ATH/ATL Paper Research
 
-- Run (UTC): 2026-12-15T06:10:59.799050+00:00
-- Active cross-margin USDT perpetuals: 1101
-- Bootstrap remaining: 0
-- History coverage gate: True
+- Run (UTC): 2026-12-15T18:58:54.736000+00:00
+- Active cross-margin USDT perpetuals: not refreshed in snapshot mode
+- Bootstrap remaining: not refreshed in snapshot mode
+- History coverage gate: not checked in snapshot mode
 - State write mode: UNPROTECTED_SINGLE_WRITER_APPEND_ONLY
 - Paper simulation enabled: True
-- Decision: DAILY_REFRESH_BLOCKED:ExecutionImpactExceeded:Modeled shortfall 40.84411164057181756296801000 bps exceeds limit 10 bps
+- Decision: RETRY_EXECUTION_BLOCKED
 
 ## Research long ranking — closest to ATH
 
 | Symbol | Distance (%) | Extreme price |
 |---|---:|---:|
-| INDA_USDT | 0.8625539096193512 | 53.79 |
-| TLT_USDT | 1.1613839825792402 | 83.62 |
-| USDC_USDT | 1.1719062475002 | 1.0118 |
-| INSMSTOCK_USDT | 1.191174744748269 | 172.45 |
-| DISSTOCK_USDT | 1.2783661119515886 | 133.89 |
-| WENSTOCK_USDT | 1.8684835346340456 | 9.868 |
-| HWMSTOCK_USDT | 1.94777758999493 | 241.29 |
-| VSTOCK_USDT | 2.8968983409730784 | 442.22 |
-| REGNSTOCK_USDT | 3.169527710424375 | 1067.98 |
-| AMCSTOCK_USDT | 3.196493478725679 | 3.8612 |
-| MASTOCK_USDT | 3.3012567542954283 | 680.59 |
-| PHSTOCK_USDT | 3.3649144575652743 | 982.99 |
-| AMGNSTOCK_USDT | 3.3988026467808004 | 492.23 |
-| BSXSTOCK_USDT | 3.5801104972375692 | 46.87 |
-| FOXASTOCK_USDT | 3.6739380022962114 | 72.24 |
-| CMESTOCK_USDT | 3.7230818312330514 | 325.12 |
-| VKTXSTOCK_USDT | 3.8643729743206183 | 41.66 |
-| NRGSTOCK_USDT | 4.04834430578756 | 105.89 |
-| NOCSTOCK_USDT | 4.158730713449475 | 596.09 |
-| RKTSTOCK_USDT | 4.2593769866497135 | 16.4 |
 
 ## Research short ranking — closest to ATL
 
 | Symbol | Distance (%) | Extreme price |
 |---|---:|---:|
-| EUR_USDT | 0.03722661703117729 | 1.0745 |
-| MUFGSTOCK_USDT | 0.21551724137931033 | 18.56 |
-| BACSTOCK_USDT | 0.4066877541798464 | 44.26 |
-| TRY_USDT | 0.5154639175257731 | 0.0194 |
-| ALUMINUM_USDT | 0.531526094632636 | 2667.79 |
-| MSSTOCK_USDT | 0.6018054162487463 | 159.52 |
-| BASTOCK_USDT | 0.6053751995742416 | 150.32 |
-| SHELSTOCK_USDT | 0.6322904175297067 | 91.73 |
-| DHISTOCK_USDT | 0.6665217706295733 | 138.03 |
-| CSTOCK_USDT | 0.670760510155881 | 105.85 |
-| NEESTOCK_USDT | 0.7000875109388673 | 79.99 |
-| PBRSTOCK_USDT | 0.7138221933809215 | 15.41 |
-| RED_USDT | 0.7215007215007215 | 0.0693 |
-| NICKEL_USDT | 0.8333746480986945 | 14926.06 |
-| XDP_USDT | 0.8733624454148472 | 0.00916 |
-| BIGTIME_USDT | 0.8792965627498002 | 0.003753 |
-| IMX_USDT | 0.8849557522123894 | 0.0678 |
-| NVDL_USDT | 0.8859357696566998 | 9.03 |
-| CYBER_USDT | 0.9364548494983278 | 0.1495 |
-| FWDISTOCK_USDT | 0.9497427779976256 | 2.527 |
 
 ## Data completeness
 
-- Ticker coverage: 1162
+- Ticker coverage: 0
 - Missing latest daily bars: 0
-- All-time history verified: 931
-- All-time history unverified: 231
-- Observed missing daily timestamps: 2658
-- Missing provider listing timestamps: 0
+- All-time history verified: not refreshed
+- All-time history unverified: not refreshed
+- Observed missing daily timestamps: not refreshed
+- Missing provider listing timestamps: not refreshed
 - API failures: 0
-- Excluded/unranked records sampled: 50
+- Excluded/unranked records sampled: 0
 
 ## Portfolio accounting
 
-- Currency: USDT
-- Cash: 64.62809527520000000000000003
-- NAV: 72.56689527520000000000000003
-- Realized gross P&L: -34.53353199999999999999999997
-- Unrealized P&L: 7.93880000000000000000000000
-- Fees paid: 0.8383727248
-- Confirmed funding: 0
-- Gross exposure: 1.604237022384848785933167101
-- Net exposure: 0.04974031183656771014629420435
-- Open positions: 2
-- Closed trades: 20
-- Performance report status: METRICS_UNAVAILABLE
-
-## Daily equity curve
-
-| UTC daily bar | NAV (USDT) |
-|---|---:|
-| 2026-11-24T00:00:00+00:00 | 100.031878640 |
-| 2026-11-25T00:00:00+00:00 | 97.033289780 |
-| 2026-11-26T00:00:00+00:00 | 92.04761514000000000000000002 |
-| 2026-11-29T00:00:00+00:00 | 87.79888656000000000000000002 |
-| 2026-12-06T00:00:00+00:00 | 89.96230368800000000000000002 |
-| 2026-12-07T00:00:00+00:00 | 88.49010288400000000000000002 |
-| 2026-12-08T00:00:00+00:00 | 65.72236449880000000000000003 |
-| 2026-12-09T00:00:00+00:00 | 64.99392979520000000000000003 |
-| 2026-12-10T00:00:00+00:00 | 64.55062929520000000000000003 |
-| 2026-12-11T00:00:00+00:00 | 64.73587069520000000000000003 |
-| 2026-12-12T00:00:00+00:00 | 64.39709527520000000000000003 |
+Not initialized. Ranking and market-data collection do not imply a paper account. The fresh-checkout recovery probe must be verified and the explicit paper-state writer enabled.
 
 No exchange orders were submitted. All execution records are simulated.
