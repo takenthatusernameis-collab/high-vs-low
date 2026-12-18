@@ -1,47 +1,87 @@
 # MEXC High-Low ATH/ATL Paper Research
 
-- Run (UTC): 2026-12-17T23:36:47.657000+00:00
-- Active cross-margin USDT perpetuals: not refreshed in snapshot mode
-- Bootstrap remaining: not refreshed in snapshot mode
-- History coverage gate: not checked in snapshot mode
+- Run (UTC): 2026-12-18T03:14:47.890834+00:00
+- Active cross-margin USDT perpetuals: 1102
+- Bootstrap remaining: 0
+- History coverage gate: True
 - State write mode: UNPROTECTED_SINGLE_WRITER_APPEND_ONLY
 - Paper simulation enabled: True
-- Decision: MONITORING_ONLY_NO_STRATEGY_DECISIONS
+- Decision: PAIR_REBUILT
 
 ## Research long ranking — closest to ATH
 
 | Symbol | Distance (%) | Extreme price |
 |---|---:|---:|
+| HWMSTOCK_USDT | 0.6241158358991429 | 241.84 |
+| USDC_USDT | 1.09912070343725 | 1.0118 |
+| INSMSTOCK_USDT | 1.2743716232088325 | 172.45 |
+| INDA_USDT | 1.4522821576763485 | 53.79 |
+| DHRSTOCK_USDT | 1.8108223263740946 | 238.95 |
+| NRGSTOCK_USDT | 1.9356675206376317 | 107.43 |
+| WENSTOCK_USDT | 2.770256196625703 | 9.868 |
+| MPWRSTOCK_USDT | 2.7712854757929883 | 1539.0 |
+| AMGNSTOCK_USDT | 3.086975643468973 | 492.23 |
+| ANETSTOCK_USDT | 3.3191371169336175 | 223.19 |
+| TLT_USDT | 3.4644889878742884 | 83.62 |
+| IBB_USDT | 3.5992612279832423 | 229.98 |
+| BSXSTOCK_USDT | 3.603006189213086 | 46.87 |
+| FRHCSTOCK_USDT | 3.7221494102228045 | 197.85 |
+| REGNSTOCK_USDT | 3.7568856806987205 | 1067.98 |
+| ALCHIPSTOCK_USDT | 3.8535645472061657 | 145.53 |
+| TDGSTOCK_USDT | 3.899694813421835 | 1303.91 |
+| VSTOCK_USDT | 3.9539257169722615 | 442.22 |
+| FNSTOCK_USDT | 4.3979888859486636 | 394.52 |
+| ADPSTOCK_USDT | 4.573784638987439 | 327.18 |
 
 ## Research short ranking — closest to ATL
 
 | Symbol | Distance (%) | Extreme price |
 |---|---:|---:|
+| EUR_USDT | 0.4958832335329341 | 1.0688 |
+| TRY_USDT | 0.7731958762886598 | 0.0194 |
+| DRIFT_USDT | 1.1124630627498697 | 0.005753 |
+| EQTSTOCK_USDT | 1.147396293027361 | 45.32 |
+| PATHSTOCK_USDT | 1.3528748590755355 | 8.87 |
+| MDLZSTOCK_USDT | 1.3981466428223053 | 61.51 |
+| NICKEL_USDT | 1.4625814603184866 | 14847.72 |
+| KMBSTOCK_USDT | 1.475393603327062 | 100.99 |
+| RECALL_USDT | 1.660649819494585 | 0.01385 |
+| AUD_USDT | 1.7013232514177694 | 0.6348 |
+| TYLSTOCK_USDT | 2.1431851814053173 | 391.94 |
+| BMYSTOCK_USDT | 2.2429195970347844 | 52.61 |
+| PMSTOCK_USDT | 2.529838387299412 | 175.11 |
+| PFESTOCK_USDT | 2.7122641509433962 | 25.44 |
+| UNPSTOCK_USDT | 2.7968434575151404 | 272.45 |
+| BABASTOCK_USDT | 2.9922423346878464 | 81.21 |
+| BKNGSTOCK_USDT | 3.019365586173388 | 144.07 |
+| BASTOCK_USDT | 3.0517858348524745 | 148.11 |
+| LEAD_USDT | 3.1136159799807337 | 1806.26 |
+| DIASTOCK_USDT | 3.1536371105352967 | 474.69 |
 
 ## Data completeness
 
-- Ticker coverage: 2
+- Ticker coverage: 1163
 - Missing latest daily bars: 0
-- All-time history verified: not refreshed
-- All-time history unverified: not refreshed
-- Observed missing daily timestamps: not refreshed
-- Missing provider listing timestamps: not refreshed
+- All-time history verified: 935
+- All-time history unverified: 228
+- Observed missing daily timestamps: 2658
+- Missing provider listing timestamps: 0
 - API failures: 0
-- Excluded/unranked records sampled: 0
+- Excluded/unranked records sampled: 50
 
 ## Portfolio accounting
 
 - Currency: USDT
-- Cash: 76.63721896920000000000000003
-- NAV: 75.37203896920000000000000003
-- Realized gross P&L: -22.35980199999999999999999997
-- Unrealized P&L: -1.26518000000000000000000000
-- Fees paid: 1.0029790308
+- Cash: 76.11054087320000000000000003
+- NAV: 76.10354087320000000000000003
+- Realized gross P&L: -22.78526199999999999999999997
+- Unrealized P&L: -0.00700000000000000000000000
+- Fees paid: 1.1041971268
 - Confirmed funding: 0
-- Gross exposure: 1.940926661938660584566522686
-- Net exposure: -0.08213655998519299773147896832
+- Gross exposure: 1.908924319855913192761027937
+- Net exposure: -0.06754087840096932390101152151
 - Open positions: 2
-- Closed trades: 24
+- Closed trades: 26
 - Performance report status: METRICS_UNAVAILABLE
 
 ## Daily equity curve
@@ -61,5 +101,6 @@
 | 2026-12-12T00:00:00+00:00 | 64.39709527520000000000000003 |
 | 2026-12-15T00:00:00+00:00 | 78.23668765120000000000000003 |
 | 2026-12-16T00:00:00+00:00 | 76.64197896920000000000000003 |
+| 2026-12-17T00:00:00+00:00 | 76.10354087320000000000000003 |
 
 No exchange orders were submitted. All execution records are simulated.
