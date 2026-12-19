@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-18 23:42:21 UTC
-- Latest workflow run: [50412169713](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/50412169713) · run #86, attempt 1 · success · schedule
-- Latest processed daily candle: 2026-12-17 00:00:00 UTC
-- Latest account event: 2026-12-18 23:41:07 UTC
+- Last report build: 2026-12-19 03:11:18 UTC
+- Latest workflow run: [50433022562](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/50433022562) · run #87, attempt 1 · success · schedule
+- Latest processed daily candle: 2026-12-18 00:00:00 UTC
+- Latest account event: 2026-12-19 03:10:00 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,16 +19,16 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **76.52914087 USDT** |
-| Total return | -23.471% |
-| Cash | 76.11054087 USDT |
-| Unrealized P&L | +0.41860000 USDT |
-| Fees paid | 1.10419713 USDT |
+| **NAV** | **76.36938699 USDT** |
+| Total return | -23.631% |
+| Cash | 76.37648699 USDT |
+| Unrealized P&L | -0.00710000 USDT |
+| Fees paid | 1.22045101 USDT |
 | Confirmed funding | +0.00000000 USDT |
 | Cumulative modeled liquidation shortfall | 0.00000000 USDT |
 | Margin model | `isolated_simulation_95pct_initial_margin_loss_cap` |
-| Gross exposure | 1.892× NAV |
-| Net exposure | 0.062× NAV |
+| Gross exposure | 1.910× NAV |
+| Net exposure | 0.076× NAV |
 | Current drawdown from risk-window peak | +0.000% |
 | Lifetime / cross-session maximum drawdown | -37.975% |
 | Worst risk-session maximum drawdown | -4.701% |
@@ -78,13 +78,15 @@
 | 2026-12-17 02:26:10 UTC | 76.64197897 | 75.37203897 | -1.727% | 6 |
 | 2026-12-18 00:00:00 UTC | 76.20545897 | 76.20545897 | +0.000% | 1 |
 | 2026-12-18 03:13:54 UTC | 76.10354087 | 76.52914087 | -0.131% | 6 |
+| 2026-12-19 00:00:00 UTC | 76.51444087 | 76.51444087 | +0.000% | 1 |
+| 2026-12-19 03:10:21 UTC | 76.36938699 | 76.36938699 | +0.000% | 1 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| USDC_USDT | long | 70 | 1.00097 | 1.00035 | 70.024500 |
-| EUR_USDT | short | 70 | 1.0743 | 1.0677 | 74.739000 |
+| USDC_USDT | long | 70 | 1.00034 | 1.00034 | 70.023800 |
+| EUR_USDT | short | 71 | 1.0678 | 1.0679 | 75.820900 |
 
 ## Primary path — equal exposure
 
@@ -98,9 +100,9 @@ This chart is a **visual-only counterfactual**, not an executed account. It reus
 
 At each rebalance, the quieter leg receives the larger share using inverse 30-completed-day realized volatility. The path retains the same total gross exposure and 2x per-leg leverage cap as the primary book; no volatility-matching leverage overlay is applied. Estimates use only data available at that rebalance.
 
-- Latest long / short allocation: **90.6% / 9.4%** of alternative gross notional.
+- Latest long / short allocation: **90.7% / 9.3%** of alternative gross notional.
 - Gross-exposure multiplier (fixed): **1.000×**.
-- Estimated base volatility reduction before leverage: **+72.03%**.
+- Estimated base volatility reduction before leverage: **+72.97%**.
 - Volatility observations used: **30**; status: `INVERSE_VOLATILITY_UNLEVERED`.
 
 ![Inverse-volatility alternative equity curve](alternative_path_equity_curve.svg)
