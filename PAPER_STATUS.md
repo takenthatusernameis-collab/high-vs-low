@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-19 08:37:15 UTC
-- Latest workflow run: [50466103774](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/50466103774) · run #89, attempt 1 · success · schedule
+- Last report build: 2026-12-19 14:40:08 UTC
+- Latest workflow run: [50500010157](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/50500010157) · run #90, attempt 1 · success · schedule
 - Latest processed daily candle: 2026-12-18 00:00:00 UTC
-- Latest account event: 2026-12-19 08:36:35 UTC
+- Latest account event: 2026-12-19 14:39:07 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,17 +19,17 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **76.32628699 USDT** |
-| Total return | -23.674% |
+| **NAV** | **76.31848699 USDT** |
+| Total return | -23.682% |
 | Cash | 76.37648699 USDT |
-| Unrealized P&L | -0.05020000 USDT |
+| Unrealized P&L | -0.05800000 USDT |
 | Fees paid | 1.22045101 USDT |
 | Confirmed funding | +0.00000000 USDT |
 | Cumulative modeled liquidation shortfall | 0.00000000 USDT |
 | Margin model | `isolated_simulation_95pct_initial_margin_loss_cap` |
 | Gross exposure | 1.911× NAV |
 | Net exposure | 0.077× NAV |
-| Current drawdown from risk-window peak | -0.058% |
+| Current drawdown from risk-window peak | -0.069% |
 | Lifetime / cross-session maximum drawdown | -37.975% |
 | Worst risk-session maximum drawdown | -4.701% |
 | Sharpe ratio | Unavailable — sample gate not met |
@@ -79,14 +79,14 @@
 | 2026-12-18 00:00:00 UTC | 76.20545897 | 76.20545897 | +0.000% | 1 |
 | 2026-12-18 03:13:54 UTC | 76.10354087 | 76.52914087 | -0.131% | 6 |
 | 2026-12-19 00:00:00 UTC | 76.51444087 | 76.51444087 | +0.000% | 1 |
-| 2026-12-19 03:10:21 UTC | 76.36938699 | 76.32628699 | -0.058% | 3 |
+| 2026-12-19 03:10:21 UTC | 76.36938699 | 76.31848699 | -0.069% | 4 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| USDC_USDT | long | 70 | 1.00034 | 1.00013 | 70.009100 |
-| EUR_USDT | short | 71 | 1.0678 | 1.0683 | 75.849300 |
+| USDC_USDT | long | 70 | 1.00034 | 1.00012 | 70.008400 |
+| EUR_USDT | short | 71 | 1.0678 | 1.0684 | 75.856400 |
 
 ## Primary path — equal exposure
 
