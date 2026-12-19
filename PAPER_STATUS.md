@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-19 03:11:18 UTC
-- Latest workflow run: [50433022562](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/50433022562) · run #87, attempt 1 · success · schedule
+- Last report build: 2026-12-19 04:30:34 UTC
+- Latest workflow run: [50443531801](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/50443531801) · run #88, attempt 1 · success · schedule
 - Latest processed daily candle: 2026-12-18 00:00:00 UTC
-- Latest account event: 2026-12-19 03:10:00 UTC
+- Latest account event: 2026-12-19 04:29:43 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,10 +19,10 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **76.36938699 USDT** |
-| Total return | -23.631% |
+| **NAV** | **76.37088699 USDT** |
+| Total return | -23.629% |
 | Cash | 76.37648699 USDT |
-| Unrealized P&L | -0.00710000 USDT |
+| Unrealized P&L | -0.00560000 USDT |
 | Fees paid | 1.22045101 USDT |
 | Confirmed funding | +0.00000000 USDT |
 | Cumulative modeled liquidation shortfall | 0.00000000 USDT |
@@ -79,14 +79,14 @@
 | 2026-12-18 00:00:00 UTC | 76.20545897 | 76.20545897 | +0.000% | 1 |
 | 2026-12-18 03:13:54 UTC | 76.10354087 | 76.52914087 | -0.131% | 6 |
 | 2026-12-19 00:00:00 UTC | 76.51444087 | 76.51444087 | +0.000% | 1 |
-| 2026-12-19 03:10:21 UTC | 76.36938699 | 76.36938699 | +0.000% | 1 |
+| 2026-12-19 03:10:21 UTC | 76.36938699 | 76.37088699 | +0.000% | 2 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| USDC_USDT | long | 70 | 1.00034 | 1.00034 | 70.023800 |
-| EUR_USDT | short | 71 | 1.0678 | 1.0679 | 75.820900 |
+| USDC_USDT | long | 70 | 1.00034 | 1.00026 | 70.018200 |
+| EUR_USDT | short | 71 | 1.0678 | 1.0678 | 75.813800 |
 
 ## Primary path — equal exposure
 
