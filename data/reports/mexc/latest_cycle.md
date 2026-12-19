@@ -1,6 +1,6 @@
 # MEXC High-Low ATH/ATL Paper Research
 
-- Run (UTC): 2026-12-19T14:39:07.057000+00:00
+- Run (UTC): 2026-12-19T18:50:06.677000+00:00
 - Active cross-margin USDT perpetuals: not refreshed in snapshot mode
 - Bootstrap remaining: not refreshed in snapshot mode
 - History coverage gate: not checked in snapshot mode
@@ -33,13 +33,13 @@
 
 - Currency: USDT
 - Cash: 76.37648699320000000000000003
-- NAV: 76.31848699320000000000000003
+- NAV: 76.32198699320000000000000003
 - Realized gross P&L: -22.40306199999999999999999997
-- Unrealized P&L: -0.05800000000000000000000000
+- Unrealized P&L: -0.05450000000000000000000000
 - Fees paid: 1.2204510068
 - Confirmed funding: 0
-- Gross exposure: 1.911264304977594711407835483
-- Net exposure: -0.07662625702368888088361977600
+- Gross exposure: 1.911222515904837659797207534
+- Net exposure: -0.07657688472550803500613073184
 - Open positions: 2
 - Closed trades: 28
 - Performance report status: METRICS_UNAVAILABLE
