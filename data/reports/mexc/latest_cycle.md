@@ -1,73 +1,33 @@
 # MEXC High-Low ATH/ATL Paper Research
 
-- Run (UTC): 2026-12-20T01:25:49.462484+00:00
-- Active cross-margin USDT perpetuals: 1090
-- Bootstrap remaining: 0
-- History coverage gate: True
+- Run (UTC): 2026-12-20T04:15:08.297000+00:00
+- Active cross-margin USDT perpetuals: not refreshed in snapshot mode
+- Bootstrap remaining: not refreshed in snapshot mode
+- History coverage gate: not checked in snapshot mode
 - State write mode: UNPROTECTED_SINGLE_WRITER_APPEND_ONLY
 - Paper simulation enabled: True
-- Decision: PAIR_REBUILT
+- Decision: MONITORING_ONLY_NO_STRATEGY_DECISIONS
 
 ## Research long ranking — closest to ATH
 
 | Symbol | Distance (%) | Extreme price |
 |---|---:|---:|
-| ANETSTOCK_USDT | 0.8393759613271808 | 229.46 |
-| USDC_USDT | 1.1628023236049871 | 1.0118 |
-| LSCCSTOCK_USDT | 1.395572666025024 | 189.63 |
-| INSMSTOCK_USDT | 1.4411764705882353 | 172.45 |
-| CCLSTOCK_USDT | 1.5466717796312275 | 31.777 |
-| INDA_USDT | 1.6439909297052153 | 53.79 |
-| MPWRSTOCK_USDT | 1.6849529780564263 | 1557.0 |
-| CSCOSTOCK_USDT | 1.7566638661880394 | 133.23 |
-| TSTOCK_USDT | 1.7774016081252646 | 24.05 |
-| FRHCSTOCK_USDT | 1.9074966670085118 | 198.74 |
-| TLNSTOCK_USDT | 1.9569944431021986 | 422.0 |
-| DHRSTOCK_USDT | 2.342813088915539 | 238.95 |
-| HWMSTOCK_USDT | 2.384544464001341 | 244.31 |
-| PANWSTOCK_USDT | 2.387111228791983 | 502.69 |
-| FTNTSTOCK_USDT | 2.402698495070057 | 197.33 |
-| TDGSTOCK_USDT | 2.4941439104529235 | 1303.91 |
-| NRGSTOCK_USDT | 2.535791148123889 | 109.58 |
-| REGNSTOCK_USDT | 2.7378020624903803 | 1067.98 |
-| ALCHIPSTOCK_USDT | 3.0009200934248708 | 145.53 |
-| BRKBSTOCK_USDT | 3.3744400435857966 | 597.68 |
 
 ## Research short ranking — closest to ATL
 
 | Symbol | Distance (%) | Extreme price |
 |---|---:|---:|
-| EUR_USDT | 0.05620082427875609 | 1.0676 |
-| RESOLV_USDT | 0.45610034207525657 | 0.00877 |
-| TRY_USDT | 0.5154639175257731 | 0.0194 |
-| NICKEL_USDT | 0.78301584350998 | 14847.72 |
-| PFESTOCK_USDT | 1.8867924528301887 | 25.44 |
-| AUD_USDT | 1.890359168241966 | 0.6348 |
-| KMBSTOCK_USDT | 1.9803940984255868 | 100.99 |
-| MDLZSTOCK_USDT | 2.5361729800032515 | 61.51 |
-| LEAD_USDT | 2.5472523335510946 | 1806.26 |
-| UNPSTOCK_USDT | 2.6280051385575334 | 272.45 |
-| BABAHKSTOCK_USDT | 3.072348860257681 | 10.09 |
-| GPROSTOCK_USDT | 3.1390134529147984 | 0.446 |
-| FICOSTOCK_USDT | 3.1599617174350683 | 606.02 |
-| PATHSTOCK_USDT | 3.269447576099211 | 8.87 |
-| PMSTOCK_USDT | 3.312203757638056 | 175.11 |
-| BABASTOCK_USDT | 3.361654968599926 | 81.21 |
-| EQTSTOCK_USDT | 3.3980582524271843 | 45.32 |
-| MRKSTOCK_USDT | 3.726235741444867 | 131.5 |
-| ALUMINUM_USDT | 3.8268382409061075 | 2620.44 |
-| DHISTOCK_USDT | 3.9280383376541756 | 127.29 |
 
 ## Data completeness
 
-- Ticker coverage: 1151
+- Ticker coverage: 2
 - Missing latest daily bars: 0
-- All-time history verified: 923
-- All-time history unverified: 228
-- Observed missing daily timestamps: 2658
-- Missing provider listing timestamps: 0
+- All-time history verified: not refreshed
+- All-time history unverified: not refreshed
+- Observed missing daily timestamps: not refreshed
+- Missing provider listing timestamps: not refreshed
 - API failures: 0
-- Excluded/unranked records sampled: 50
+- Excluded/unranked records sampled: 0
 
 ## Portfolio accounting
 
