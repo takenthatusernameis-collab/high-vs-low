@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-21 00:53:14 UTC
-- Latest workflow run: [50700433544](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/50700433544) · run #99, attempt 1 · success · schedule
+- Last report build: 2026-12-21 04:45:31 UTC
+- Latest workflow run: [50730181949](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/50730181949) · run #100, attempt 1 · success · schedule
 - Latest processed daily candle: 2026-12-20 00:00:00 UTC
-- Latest account event: 2026-12-21 00:51:33 UTC
+- Latest account event: 2026-12-21 04:44:39 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,15 +19,15 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **75.92963595 USDT** |
-| Total return | -24.070% |
+| **NAV** | **75.95803595 USDT** |
+| Total return | -24.042% |
 | Cash | 75.92963595 USDT |
-| Unrealized P&L | +0.00000000 USDT |
+| Unrealized P&L | +0.02840000 USDT |
 | Fees paid | 1.45390205 USDT |
 | Confirmed funding | +0.00000000 USDT |
 | Cumulative modeled liquidation shortfall | 0.00000000 USDT |
 | Margin model | `isolated_simulation_95pct_initial_margin_loss_cap` |
-| Gross exposure | 1.922× NAV |
+| Gross exposure | 1.921× NAV |
 | Net exposure | 0.078× NAV |
 | Current drawdown from risk-window peak | +0.000% |
 | Lifetime / cross-session maximum drawdown | -37.975% |
@@ -83,14 +83,14 @@
 | 2026-12-20 00:00:00 UTC | 76.36598699 | 76.36598699 | +0.000% | 1 |
 | 2026-12-20 01:24:52 UTC | 76.20601991 | 76.18681991 | -0.044% | 6 |
 | 2026-12-21 00:00:00 UTC | 76.07531991 | 76.07531991 | +0.000% | 1 |
-| 2026-12-21 00:51:57 UTC | 75.92963595 | 75.92963595 | +0.000% | 1 |
+| 2026-12-21 00:51:57 UTC | 75.92963595 | 75.95803595 | +0.000% | 2 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
 | USDC_USDT | long | 70 | 1.00025 | 1.00025 | 70.017500 |
-| EUR_USDT | short | 71 | 1.0697 | 1.0697 | 75.948700 |
+| EUR_USDT | short | 71 | 1.0697 | 1.0693 | 75.920300 |
 
 ## Primary path — equal exposure
 
