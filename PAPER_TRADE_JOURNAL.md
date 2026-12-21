@@ -5,9 +5,9 @@
 - Account: `mexc-usdt-forward-high-low-100usdt-v1`
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
-- Generated: 2026-12-20 20:47:24 UTC
-- Latest workflow: [50677798506](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/50677798506)
-- Recorded primary events: **62**
+- Generated: 2026-12-21 00:53:14 UTC
+- Latest workflow: [50700433544](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/50700433544)
+- Recorded primary events: **66**
 
 | Timestamp (UTC) | Symbol | Side | Action | Quantity | Price | Fee (USDT) | Realized net P&L (USDT) | Funding (USDT) | Event ID |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -73,5 +73,9 @@
 | 2026-12-20 01:24:32 UTC | EUR_USDT | short | CLOSED | 71 | 1.0678 | 0.03032552 | — | — | `daily_portfolio_decision-daily-1797638400000` |
 | 2026-12-20 01:24:52 UTC | USDC_USDT | long | OPENED | 70 | 1.00019 | 0.028005320 | — | — | `daily_portfolio_decision-daily-1797638400000` |
 | 2026-12-20 01:24:52 UTC | EUR_USDT | short | OPENED | 71 | 1.0676 | 0.03031984 | — | — | `daily_portfolio_decision-daily-1797638400000` |
+| 2026-12-21 00:51:33 UTC | USDC_USDT | long | CLOSED | 70 | 1.00019 | 0.028005320 | — | — | `daily_portfolio_decision-daily-1797724800000` |
+| 2026-12-21 00:51:33 UTC | EUR_USDT | short | CLOSED | 71 | 1.0676 | 0.03031984 | — | — | `daily_portfolio_decision-daily-1797724800000` |
+| 2026-12-21 00:51:57 UTC | USDC_USDT | long | OPENED | 70 | 1.00025 | 0.028007000 | — | — | `daily_portfolio_decision-daily-1797724800000` |
+| 2026-12-21 00:51:57 UTC | EUR_USDT | short | OPENED | 71 | 1.0697 | 0.03037948 | — | — | `daily_portfolio_decision-daily-1797724800000` |
 
 This journal covers only the primary paper account. The inverse-volatility alternative path has no separate trade journal, positions or event stream.
