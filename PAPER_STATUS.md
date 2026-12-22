@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-22 18:17:18 UTC
-- Latest workflow run: [51133643884](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/51133643884) · run #107, attempt 1 · success · schedule
+- Last report build: 2026-12-22 23:34:17 UTC
+- Latest workflow run: [51198691335](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/51198691335) · run #108, attempt 1 · success · schedule
 - Latest processed daily candle: 2026-12-21 00:00:00 UTC
-- Latest account event: 2026-12-22 18:16:24 UTC
+- Latest account event: 2026-12-22 23:33:27 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,17 +19,17 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **83.30182023 USDT** |
-| Total return | -16.698% |
+| **NAV** | **80.20352023 USDT** |
+| Total return | -19.796% |
 | Cash | 75.83332023 USDT |
-| Unrealized P&L | +7.46850000 USDT |
+| Unrealized P&L | +4.37020000 USDT |
 | Fees paid | 1.52731777 USDT |
 | Confirmed funding | +0.00000000 USDT |
 | Cumulative modeled liquidation shortfall | 0.00000000 USDT |
 | Margin model | `isolated_simulation_95pct_initial_margin_loss_cap` |
-| Gross exposure | 1.676× NAV |
-| Net exposure | 0.080× NAV |
-| Current drawdown from risk-window peak | +0.000% |
+| Gross exposure | 1.801× NAV |
+| Net exposure | 0.045× NAV |
+| Current drawdown from risk-window peak | -3.719% |
 | Lifetime / cross-session maximum drawdown | -37.975% |
 | Worst risk-session maximum drawdown | -4.701% |
 | Sharpe ratio | Unavailable — sample gate not met |
@@ -85,14 +85,14 @@
 | 2026-12-21 00:00:00 UTC | 76.07531991 | 76.07531991 | +0.000% | 1 |
 | 2026-12-21 00:51:57 UTC | 75.92963595 | 75.82363595 | -0.228% | 5 |
 | 2026-12-22 00:00:00 UTC | 75.92093595 | 75.92093595 | +0.000% | 1 |
-| 2026-12-22 04:23:41 UTC | 75.83142023 | 83.30182023 | +0.000% | 4 |
+| 2026-12-22 04:23:41 UTC | 75.83142023 | 80.20352023 | -3.719% | 5 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| NETSTOCK_USDT | long | 0.19 | 395 | 384.99 | 73.148100 |
-| GALA_USDT | short | 88400 | 0.000858 | 0.000752 | 66.476800 |
+| NETSTOCK_USDT | long | 0.19 | 395 | 389.62 | 74.027800 |
+| GALA_USDT | short | 88400 | 0.000858 | 0.000797 | 70.454800 |
 
 ## Primary path — equal exposure
 
