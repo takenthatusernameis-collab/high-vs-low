@@ -1,85 +1,45 @@
 # MEXC High-Low ATH/ATL Paper Research
 
-- Run (UTC): 2026-12-23T04:09:00.975052+00:00
-- Active cross-margin USDT perpetuals: 1074
-- Bootstrap remaining: 0
-- History coverage gate: True
+- Run (UTC): 2026-12-23T05:22:55.896000+00:00
+- Active cross-margin USDT perpetuals: not refreshed in snapshot mode
+- Bootstrap remaining: not refreshed in snapshot mode
+- History coverage gate: not checked in snapshot mode
 - State write mode: UNPROTECTED_SINGLE_WRITER_APPEND_ONLY
 - Paper simulation enabled: True
-- Decision: PAIR_REBUILT
+- Decision: MONITORING_ONLY_NO_STRATEGY_DECISIONS
 
 ## Research long ranking — closest to ATH
 
 | Symbol | Distance (%) | Extreme price |
 |---|---:|---:|
-| FOXASTOCK_USDT | 0.2734855736359907 | 73.33 |
-| TSTOCK_USDT | 0.3334722801167153 | 24.07 |
-| RBRKSTOCK_USDT | 0.36937064923994883 | 141.3 |
-| TOYOTASTOCK_USDT | 0.5566366475087116 | 22.22 |
-| FTNTSTOCK_USDT | 0.6037238090406372 | 198.3 |
-| VSTOCK_USDT | 0.8460468404369341 | 442.22 |
-| TLNSTOCK_USDT | 0.9505929323415481 | 424.79 |
-| DHRSTOCK_USDT | 0.9879345861184681 | 240.22 |
-| LSCCSTOCK_USDT | 1.1009951302138472 | 191.0 |
-| NRGSTOCK_USDT | 1.1123368266225409 | 109.99 |
-| USDC_USDT | 1.130446081420104 | 1.0118 |
-| HWMSTOCK_USDT | 1.1404512753433618 | 247.43 |
-| INSMSTOCK_USDT | 1.3636630811732204 | 172.45 |
-| FRHCSTOCK_USDT | 1.6320927394752898 | 199.89 |
-| CSCOSTOCK_USDT | 1.6479743648432135 | 133.23 |
-| DISSTOCK_USDT | 1.7086262947002344 | 134.53 |
-| TDGSTOCK_USDT | 2.0146147587156538 | 1303.91 |
-| WENSTOCK_USDT | 2.068680182043856 | 9.868 |
-| ANETSTOCK_USDT | 2.1416948854391133 | 232.26 |
-| MASTOCK_USDT | 2.1998978886986817 | 680.59 |
 
 ## Research short ranking — closest to ATL
 
 | Symbol | Distance (%) | Extreme price |
 |---|---:|---:|
-| KMBSTOCK_USDT | 0.31689443454149335 | 100.98 |
-| EUR_USDT | 0.3840389659048333 | 1.0676 |
-| TRY_USDT | 0.41237113402061853 | 0.0194 |
-| NICKEL_USDT | 0.7266574302064879 | 14709.82 |
-| KBLAMSTOCK_USDT | 1.55893536121673 | 2.63 |
-| MDLZSTOCK_USDT | 1.7395545439765892 | 61.51 |
-| DHISTOCK_USDT | 1.9168827087752376 | 127.29 |
-| PATHSTOCK_USDT | 2.0293122886133035 | 8.87 |
-| CDNSSTOCK_USDT | 2.345439220141459 | 272.87 |
-| ALUMINUM_USDT | 2.440429851475325 | 2620.44 |
-| AUD_USDT | 2.5992438563327034 | 0.6348 |
-| LEAD_USDT | 2.7659362439515904 | 1806.26 |
-| DJTSTOCK_USDT | 3.4789987271955876 | 2.357 |
-| PFESTOCK_USDT | 3.498427672955975 | 25.44 |
-| CLSTOCK_USDT | 3.829000326335255 | 91.93 |
-| MRKSTOCK_USDT | 3.8631178707224336 | 131.5 |
-| BABAHKSTOCK_USDT | 3.865213082259663 | 10.09 |
-| UNPSTOCK_USDT | 3.901633327216003 | 272.45 |
-| ONONSTOCK_USDT | 3.903345724907063 | 26.9 |
-| PMSTOCK_USDT | 4.003197989834961 | 175.11 |
 
 ## Data completeness
 
-- Ticker coverage: 1135
+- Ticker coverage: 2
 - Missing latest daily bars: 0
-- All-time history verified: 919
-- All-time history unverified: 216
-- Observed missing daily timestamps: 2657
-- Missing provider listing timestamps: 0
+- All-time history verified: not refreshed
+- All-time history unverified: not refreshed
+- Observed missing daily timestamps: not refreshed
+- Missing provider listing timestamps: not refreshed
 - API failures: 0
-- Excluded/unranked records sampled: 50
+- Excluded/unranked records sampled: 0
 
 ## Portfolio accounting
 
 - Currency: USDT
 - Cash: 78.60350527320000000000000002
-- NAV: 78.35006527320000000000000002
+- NAV: 78.55175527320000000000000002
 - Realized gross P&L: -19.82306199999999999999999998
-- Unrealized P&L: -0.25344000000000000000000000
+- Unrealized P&L: -0.05175000000000000000000000
 - Fees paid: 1.5734327268
 - Confirmed funding: 0
-- Gross exposure: 2.005720600895954991680288922
-- Net exposure: -0.0006858960463225295364424385689
+- Gross exposure: 2.003335882854414096848301718
+- Net exposure: 0.001883471597616572150821486908
 - Open positions: 2
 - Closed trades: 36
 - Performance report status: METRICS_UNAVAILABLE
