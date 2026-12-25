@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-25 05:13:15 UTC
-- Latest workflow run: [51729900507](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/51729900507) · run #120, attempt 1 · failure · schedule
+- Last report build: 2026-12-25 09:31:37 UTC
+- Latest workflow run: [51763270108](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/51763270108) · run #121, attempt 1 · failure · schedule
 - Latest processed daily candle: 2026-12-22 00:00:00 UTC
-- Latest account event: 2026-12-25 05:11:46 UTC
+- Latest account event: 2026-12-25 09:30:28 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
