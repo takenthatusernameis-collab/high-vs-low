@@ -7,9 +7,9 @@
   "emergency_exits": [],
   "emergency_risk_status": "UNAVAILABLE_STALE_OR_MISSING_POSITION_MARK",
   "entry_retry": {
-    "attempt_count": 2,
+    "attempt_count": 3,
     "daily_bar_timestamp_ms": 1798070400000,
-    "error": "ExecutionImpactExceeded: Modeled shortfall 14.02931643365100865947463000 bps exceeds limit 10 bps",
+    "error": "ExecutionImpactExceeded: Modeled shortfall 20.01641851106639839034205300 bps exceeds limit 10 bps",
     "status": "RETRY_EXECUTION_BLOCKED"
   },
   "excluded_or_unranked_sample": [],
@@ -37,20 +37,20 @@
   "portfolio": null,
   "portfolio_snapshot": null,
   "position_ticker_errors": [
-    "TOYOTASTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798191038698, age_ms=-10565, mark_price=21.9)",
-    "KMBSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798191038698, age_ms=-10565, mark_price=103.37)"
+    "TOYOTASTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798217506125, age_ms=-6596, mark_price=21.875)",
+    "KMBSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798217506125, age_ms=-6596, mark_price=103.4)"
   ],
   "private_endpoints_used": false,
   "provider": "mexc",
   "research_long_top": [],
   "research_refresh_performed": false,
   "research_short_top": [],
-  "run_utc": "2026-12-25T09:30:28.133000+00:00",
+  "run_utc": "2026-12-25T16:51:39.529000+00:00",
   "state_event": {
-    "batch_hash": "272544259e64f5f905bd2e4052d09d4a33d3a7ca912edaca3aeaea059aec7e56",
-    "commit_sha": "54d1e3ab09a16857e16cc9799722be6fef0f5a9b",
+    "batch_hash": "84d776ba67ff52a1e7b836e350dbe1d5a3725e3649f753f2763e30920219934c",
+    "commit_sha": "f94b81e0ef2d9f75a1ece5a4a59fe084590d2fc2",
     "created": true,
-    "path": "events/2026/12/snapshot-1798191028133.json"
+    "path": "events/2026/12/snapshot-1798217499529.json"
   },
   "state_write_mode": "UNPROTECTED_SINGLE_WRITER_APPEND_ONLY",
   "ticker_coverage": 0,
