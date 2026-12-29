@@ -7,9 +7,9 @@
   "emergency_exits": [],
   "emergency_risk_status": "UNAVAILABLE_STALE_OR_MISSING_POSITION_MARK",
   "entry_retry": {
-    "attempt_count": 1,
+    "attempt_count": 2,
     "daily_bar_timestamp_ms": 1798416000000,
-    "error": "ExecutionImpactExceeded: Modeled shortfall 31.54543700559521512637468500 bps exceeds limit 10 bps",
+    "error": "MEXCExecutionUnavailable: No candidate pair passed independent NAV sizing and public-depth checks; 5 fill attempt(s) failed; last failure: TDGSTOCK_USDT: ExecutionImpactExceeded: Modeled shortfall 432.2809551470241926621347900",
     "status": "RETRY_EXECUTION_BLOCKED"
   },
   "excluded_or_unranked_sample": [],
@@ -37,20 +37,20 @@
   "portfolio": null,
   "portfolio_snapshot": null,
   "position_ticker_errors": [
-    "TOYOTASTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798525793009, age_ms=-7232, mark_price=21.888)",
-    "KMBSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798525793009, age_ms=-7232, mark_price=102.96)"
+    "TOYOTASTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798538445620, age_ms=-12546, mark_price=21.883)",
+    "KMBSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798538445620, age_ms=-12546, mark_price=102.88)"
   ],
   "private_endpoints_used": false,
   "provider": "mexc",
   "research_long_top": [],
   "research_refresh_performed": false,
   "research_short_top": [],
-  "run_utc": "2026-12-29T06:29:45.777000+00:00",
+  "run_utc": "2026-12-29T10:00:33.074000+00:00",
   "state_event": {
-    "batch_hash": "d75538bf576436e24b25e1f9af42351ccb2d4df778492dd74adeebf46ad124d4",
-    "commit_sha": "9c34cf92ed9fd572f5b3b5b6b60589e1014d7ad6",
+    "batch_hash": "3762029a378b76a2133ca24677ec67e7ba57824235342b5778794f335a17643a",
+    "commit_sha": "6f475412884188e48d574e0e2b76cae56a31c138",
     "created": true,
-    "path": "events/2026/12/snapshot-1798525785777.json"
+    "path": "events/2026/12/snapshot-1798538433074.json"
   },
   "state_write_mode": "UNPROTECTED_SINGLE_WRITER_APPEND_ONLY",
   "ticker_coverage": 0,
