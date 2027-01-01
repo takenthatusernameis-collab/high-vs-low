@@ -8,10 +8,10 @@
 - Strategy generation: `high-low-ath-atl-cross-sectional-v1-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-31 21:05:30 UTC
-- Latest workflow run: [53037901484](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/53037901484) · run #152, attempt 1 · failure · schedule
+- Last report build: 2027-01-01 02:24:11 UTC
+- Latest workflow run: [53072092809](https://github.com/takenthatusernameis-collab/high-vs-low/actions/runs/53072092809) · run #153, attempt 1 · success · schedule
 - Latest processed daily candle: 2026-12-22 00:00:00 UTC
-- Latest account event: 2026-12-31 21:03:26 UTC
+- Latest account event: 2027-01-01 02:22:22 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,16 +19,16 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **79.96318527 USDT** |
-| Total return | -20.037% |
+| **NAV** | **80.35448527 USDT** |
+| Total return | -19.646% |
 | Cash | 78.60350527 USDT |
-| Unrealized P&L | +1.35968000 USDT |
+| Unrealized P&L | +1.75098000 USDT |
 | Fees paid | 1.57343273 USDT |
 | Confirmed funding | +0.00000000 USDT |
 | Cumulative modeled liquidation shortfall | 0.00000000 USDT |
 | Margin model | `isolated_simulation_95pct_initial_margin_loss_cap` |
-| Gross exposure | 1.958× NAV |
-| Net exposure | 0.020× NAV |
+| Gross exposure | 1.943× NAV |
+| Net exposure | 0.024× NAV |
 | Current drawdown from risk-window peak | +0.000% |
 | Lifetime / cross-session maximum drawdown | -37.975% |
 | Worst risk-session maximum drawdown | -4.701% |
@@ -96,13 +96,14 @@
 | 2026-12-29 00:00:00 UTC | 75.53542527 | 76.37939527 | +0.000% | 1 |
 | 2026-12-30 00:00:00 UTC | 76.37939527 | 78.76031527 | +0.000% | 1 |
 | 2026-12-31 00:00:00 UTC | 78.76031527 | 79.96318527 | +0.000% | 1 |
+| 2027-01-01 00:00:00 UTC | 79.96318527 | 80.35448527 | +0.000% | 1 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| TOYOTASTOCK_USDT | long | 3.55 | 22.134 | 22.27 | 79.058500 |
-| KMBSTOCK_USDT | short | 0.776 | 101 | 99.87 | 77.499120 |
+| TOYOTASTOCK_USDT | long | 3.55 | 22.134 | 22.26 | 79.023000 |
+| KMBSTOCK_USDT | short | 0.776 | 101 | 99.32 | 77.072320 |
 
 ## Primary path — equal exposure
 
